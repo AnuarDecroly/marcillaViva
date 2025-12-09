@@ -4,6 +4,7 @@ import { AboutUsComponent } from './pages/about-us-component/about-us-component'
 import { ProjectsComponent } from './pages/projects-component/projects-component';
 import { ContactComponent } from './pages/contact-component/contact-component';
 import { SocioComponent } from './pages/socio-component/socio-component';
+import { BlogComponent } from './pages/blog-component/blog-component';
 
 export const routes: Routes = [
     {path: '', pathMatch: 'full', redirectTo: 'inicio'},
@@ -11,6 +12,7 @@ export const routes: Routes = [
   { path: 'nosotros', component: AboutUsComponent },
   { path: 'proyectos', component: ProjectsComponent },
   { path: 'contacto', component: ContactComponent },
-  { path: 'socio', component: SocioComponent },
+  { path: 'blog', component: BlogComponent },
+    { path: 'socio', component: SocioComponent },
   { path: '**', redirectTo: 'inicio' }
 ];
