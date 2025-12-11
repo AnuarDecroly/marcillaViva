@@ -1,4 +1,4 @@
-<section>
+<section class="fondo-seccion">
   <!-- HERO -->
   <header class="hero text-black p-5 mb-4 text-center">
     <div class="container">
@@ -7,12 +7,6 @@
   </header>
 
   <div class="container">
-
-    <!-- Título -->
-    <h2 class="text-secondary mb-6 text-center">
-      <i class="bi bi-tree-fill me-2 text-success"></i>
-      Contacto
-    </h2>
 
     <!-- Formulario -->
     <div class="row justify-content-center align-items-start g-4">
@@ -83,6 +77,14 @@
           <label class="form-check-label">
             Acepto las políticas de privacidad *
           </label>
+        </div>
+
+        <div class="text-center mt-3">
+          <button type="submit"
+                  class="btn btn-success px-4 w-100"
+                  [disabled]="socioForm.invalid">
+            Enviar formulario
+          </button>
         </div>
 
       </form>
