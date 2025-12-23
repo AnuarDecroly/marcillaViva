@@ -1,14 +1,17 @@
-.fondo-seccion {
+/* Fondo de la zona del formulario */
+.fondo-formulario {
   background-image: url('/assets/IMG_9825.JPG');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  
+  padding: 90px 0; 
+  margin-top: 40px;
+  border-radius: 15px;
 }
 
+/* Móvil → sin fondo */
 @media (max-width: 768px) {
-  .fondo-seccion {
+  .fondo-formulario {
     background-image: none;
-    border-top: none; /* Si quieres quitarlo en móvil */
   }
 }
