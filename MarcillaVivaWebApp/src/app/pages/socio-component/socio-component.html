@@ -64,13 +64,7 @@
             <option value="" disabled selected>Selecciona una forma de pago</option>
             <option value="bizum">Bizum</option>
             <option value="transferencia">Transferencia bancaria</option>
-            <option value="transferencia">Tarjeta de credito</option>
           </select>
-
-          <div class="text-danger"
-              *ngIf="socioForm.get('formaPago')?.touched && socioForm.get('formaPago')?.invalid">
-            Debes seleccionar una forma de pago.
-          </div>
         </div>
 
 
