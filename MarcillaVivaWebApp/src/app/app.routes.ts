@@ -6,6 +6,7 @@ import { ContactComponent } from './pages/contact-component/contact-component';
 import { SocioComponent } from './pages/socio-component/socio-component';
 import { BlogComponent } from './pages/blog-component/blog-component';
 import { NoticiaComponent } from './pages/noticia-component/noticia-component';
+import { RelatoComponent } from './pages/relato-component/relato-component';
 import { RelatosComponent } from './pages/relatos-component/relatos-component';
 
 export const routes: Routes = [
@@ -15,8 +16,9 @@ export const routes: Routes = [
   { path: 'proyectos', component: ProjectsComponent },
   { path: 'contacto', component: ContactComponent },
   { path: 'blog', component: BlogComponent },
+  { path: 'relatos', component: RelatosComponent },
   { path: 'socio', component: SocioComponent },
-  { path: 'relatos/:id', component: RelatosComponent },
+  { path: 'relato/:id', component: RelatoComponent },
   { path: 'noticia/:id', component: NoticiaComponent },
   { path: '**', redirectTo: 'inicio' }
 ];

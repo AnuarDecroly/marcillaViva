@@ -1,34 +1,22 @@
 [
   {
     "id": 1,
-    "titulo": "Nueva actividad cultural en Marcilla",
-    "fecha": "2025-01-15",
-    "descripcion": "La asociación organiza una jornada cultural abierta a todos los vecinos.",
-    "contenido": "Aquí va el texto largo de la noticia. Puedes poner varios párrafos explicando todo con detalle.",
-    "imagen": "assets/IMG_4111.JPG"
+    "titulo": "El caballero y el puente del juramento",
+    "contenido": "En un valle cubierto de niebla había un puente tan estrecho que solo un hombre podía cruzarlo.\nDecían que quien mintiera sobre sus intenciones caería al río sin ver quién lo empujó.\n\nUn caballero llegó al amanecer y dijo:\n—Cruzo para salvar a mi hermano.\n\nEl puente no tembló.\n\nLuego llegó un mercader y dijo:\n—Cruzo para hacer fortuna.\n\nEl puente crujió, pero resistió.\n\nFinalmente llegó un noble y dijo:\n—Cruzo para cumplir mi deber.\n\nEl puente se partió y el noble cayó.\nPues su deber no era cruzar, sino quedarse y gobernar con justicia.\n\nDesde entonces, el puente no juzga palabras, sino verdades del corazón."
   },
   {
     "id": 2,
     "titulo": "Mejoras en el entorno urbano",
-    "fecha": "2025-02-02",
-    "descripcion": "Se han iniciado trabajos de mejora en varias zonas del municipio.",
-    "contenido": "Texto largo con todos los detalles de la mejora urbana.",
-    "imagen": "assets/IMG_8838.JPG"
+    "contenido": "En una abadía del norte, una campana sonaba cada vez que un monje iba a morir.\nNadie la tocaba, y aun así resonaba en la noche.\n\nUn joven fraile decidió vigilarla.\nEsperó tres noches sin dormir, y en la cuarta oyó pasos: era un anciano monje, que subía lentamente las escaleras.\n\n—¿Eres tú quien toca la campana? —preguntó el fraile.\n\n—No —respondió el anciano—. Yo solo vengo a escucharla, para saber si aún me queda tiempo.\n\nEsa noche la campana no sonó, y el anciano vivió un año más, dedicado a cuidar a los enfermos.\nDicen que la campana dejó de sonar después, porque ya nadie moría sin ser acompañado."
   },
   {
     "id": 3,
     "titulo": "Mejoras en el entorno urbano",
-    "fecha": "2025-10-08",
-    "descripcion": "Se han iniciado trabajos de mejora en varias zonas del municipio.",
-    "contenido": "Texto largo con todos los detalles de la mejora urbana.",
-    "imagen": "assets/IMG_1369.JPG"
+    "contenido": "Un rey mandó talar el bosque junto a su castillo porque soñaba con lobos que hablaban con voz humana.\n\nCuando el último árbol cayó, el río se secó, la caza desapareció y el hambre llegó al reino.\n\nEntonces el rey oyó voces, no en sueños, sino en la plaza: era su pueblo.\n\n—No eran lobos los que te advertían —dijo una anciana—, era la tierra.\n\nEl rey plantó de nuevo el bosque, árbol por árbol.\nMurió antes de verlo crecer, pero dejó escrito:\n\n\"Quien gobierna contra la naturaleza, gobierna contra su propio trono.\""
   },
   {
     "id": 4,
     "titulo": "Mejoras en el eee urbano",
-    "fecha": "2025-11-08",
-    "descripcion": "Se han iniciado trabajos de mejora en varias zonas del municipio.",
-    "contenido": "Texto largo con todos los detalles de la mejora urbana.",
-    "imagen": "assets/IMG_1369.JPG"
+    "contenido": "Texto largo con todos los detalles de la mejora urbana."
   }
 ]
