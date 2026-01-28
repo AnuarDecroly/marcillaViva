@@ -16,9 +16,9 @@ export const routes: Routes = [
   { path: 'proyectos', component: ProjectsComponent },
   { path: 'contacto', component: ContactComponent },
   { path: 'blog', component: BlogComponent },
-  { path: 'relatos', component: RelatosComponent },
+  { path: 'relato', component: RelatoComponent },
   { path: 'socio', component: SocioComponent },
-  { path: 'relato/:id', component: RelatoComponent },
+  { path: 'relatos/:id', component: RelatosComponent },
   { path: 'noticia/:id', component: NoticiaComponent },
   { path: '**', redirectTo: 'inicio' }
 ];
