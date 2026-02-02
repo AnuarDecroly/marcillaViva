@@ -96,41 +96,15 @@ export class SocioComponent implements AfterViewInit {
   }
 
   enviar() {
-  this.verificarFormulario();
+    this.verificarFormulario();
 
-  const btn = document.getElementById('enviarBtn') as HTMLButtonElement;
-
-  if (!btn.disabled) {
-
-    const datos = this.socioForm.value;
-
-    emailjs.send(
-      'service_px258q5',
-      'template_yzj9h5d',
-      {
-        nombre: datos.nombre,
-        apellidos: datos.apellidos,
-        dni: datos.dni,
-        email: datos.email,
-        telefono: datos.telefono,
-        formaPago: datos.formaPago
-      },
-      '_PHIPGgrj6lNS44gv'
-    )
-    .then(() => {
-      alert('Registro enviado correctamente ✅');
-      this.socioForm.reset();
-    })
-    .catch(error => {
-      console.error(error);
-      alert('Error al enviar el correo ❌');
-    });
-
-  } else {
-    alert('Formulario incorrecto ❗');
+    if (document.getElementById('enviarBtn')?.getAttribute('disabled') === null) {
+      console.log("Datos enviados:", this.socioForm.value);
+      /*this.redirigirPago();*/
+    } else {
+      console.log("Formulario incorrecto.");
+    }
   }
-}
-
  
   /*
   redirigirPago() {

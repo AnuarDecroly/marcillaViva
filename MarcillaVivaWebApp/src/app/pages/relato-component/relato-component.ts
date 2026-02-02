@@ -4,7 +4,7 @@ import { HttpClient, HttpClientModule } from '@angular/common/http';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 
 @Component({
-  selector: 'app-relato-component',
+  selector: 'app-relatos-component',
   standalone: true,
   imports: [CommonModule, HttpClientModule, RouterLink, RouterLinkActive],
   templateUrl: './relato-component.html',

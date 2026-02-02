@@ -1,0 +1,42 @@
+<section class="container py-5" *ngIf="contenedor; else cargando">
+
+  <h1 class="mb-3">{{ contenedor.titulo }}</h1>
+  <p class="text-muted">{{ contenedor.fecha | date:'longDate' }}</p>
+
+  <img
+    [src]="contenedor.imagen"
+    class="img-fluid rounded mb-4"
+    alt="Imagen contenedor"
+  >
+
+  <p class="lead" [innerHTML]="contenidoFormateado"></p>
+
+  <div class="d-flex justify-content-between mt-5">
+    <button
+      class="btn btn-outline-secondary"
+      (click)="relatoAnterior()"
+      [disabled]="indiceActual === 0"
+    >
+      ← Anterior
+    </button>
+
+    <button
+      class="btn btn-outline-secondary"
+      (click)="siguienteRelato()"
+      [disabled]="indiceActual === relatos.length - 1"
+    >
+      Siguiente →
+    </button>
+  </div>
+
+  <a routerLink="/relato" class="btn btn-outline-success mt-4">
+    ← Volver a Relatos
+  </a>
+
+</section>
+
+<ng-template #cargando>
+  <div class="container py-5 text-center">
+    <p>Cargando Relatos...</p>
+  </div>
+</ng-template>
