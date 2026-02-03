@@ -11,30 +11,26 @@
     <!-- Formulario + Texto -->
     <div class="row justify-content-center align-items-center g-4 fondo-formulario">
 
-      <!-- TEXTO INCENTIVO -->
+      <!-- TEXTO -->
       <div class="col-md-5">
-
         <div class="mb-2">
-        <img src="assets/IMG_1369.JPG"
-             class="card-img-top img-fluid"
-             style="height: 430px; object-fit: cover;">
+          <img src="assets/IMG_1369.JPG"
+               class="card-img-top img-fluid"
+               style="height: 430px; object-fit: cover;">
 
-        <div class="p-4 border rounded bg-transparent text-black texto-socio">
+          <div class="p-4 border rounded bg-transparent text-black texto-socio">
+            <h2 class="mb-3 fw-bold">Únete a nuestra asociación</h2>
 
-          <h2 class="mb-3 fw-bold">Únete a nuestra asociación</h2>
+            <p class="fs-5">
+              Hazte socio y forma parte activa de la mejora de nuestro pueblo.
+              Con tu ayuda podemos organizar actividades culturales.
+            </p>
 
-          <p class="fs-5">
-            Hazte socio y forma parte activa de la mejora de nuestro pueblo.
-            Con tu ayuda podemos organizar actividades culturales, apoyar a
-            nuestros vecinos y conservar nuestras tradiciones.
-          </p>
-
-          <p class="fs-5">
-            💚 Tu colaboración marca la diferencia.<br>
-            Juntos hacemos Marcilla más viva.
-          </p>
-
-        </div>
+            <p class="fs-5">
+              💚 Tu colaboración marca la diferencia.<br>
+              Juntos hacemos Marcilla más viva.
+            </p>
+          </div>
         </div>
       </div>
 
@@ -50,78 +46,77 @@
             Hazte Socio
           </h3>
 
-          <!-- Nombre -->
           <div class="mb-2">
             <label class="form-label">Nombre *</label>
             <input id="nombre" type="text" class="form-control"
-                   placeholder="Escribe tu nombre" formControlName="nombre">
+                   placeholder="Escribe tu nombre"
+                   formControlName="nombre">
           </div>
 
-          <!-- Apellidos -->
           <div class="mb-2">
             <label class="form-label">Apellidos *</label>
             <input id="apellidos" type="text" class="form-control"
-                   placeholder="Escribe tus apellidos" formControlName="apellidos">
+                   placeholder="Escribe tus apellidos"
+                   formControlName="apellidos">
           </div>
 
-          <!-- DNI -->
           <div class="mb-2">
             <label class="form-label">DNI *</label>
             <input id="dni" type="text" class="form-control"
-                   placeholder="8 números y 1 letra" formControlName="dni">
+                   placeholder="8 números y 1 letra"
+                   formControlName="dni">
           </div>
 
-          <!-- Domicilio -->
           <div class="mb-2">
             <label class="form-label">Domicilio *</label>
             <input id="domicilio" type="text" class="form-control"
-                   placeholder="Dirección completa" formControlName="domicilio">
+                   placeholder="Dirección completa"
+                   formControlName="domicilio">
           </div>
 
-          <!-- Email -->
           <div class="mb-2">
             <label class="form-label">Correo electrónico *</label>
             <input id="email" type="email" class="form-control"
-                   placeholder="correo@ejemplo.com" formControlName="email">
+                   placeholder="correo@ejemplo.com"
+                   formControlName="email">
           </div>
 
-          <!-- Teléfono -->
           <div class="mb-2">
             <label class="form-label">Teléfono *</label>
             <input id="telefono" type="tel" class="form-control"
-                   placeholder="Tu número de teléfono" formControlName="telefono">
+                   placeholder="Tu número de teléfono"
+                   formControlName="telefono">
           </div>
 
-          <!-- Forma de pago -->
           <div class="mb-4">
             <label class="form-label">Forma de pago *</label>
             <select class="form-select" formControlName="formaPago">
               <option value="" disabled selected>Selecciona una forma de pago</option>
-              <option value="bizum">Bizum</option>
-              <option value="transferencia">Transferencia bancaria</option>
+              <option value="Bizum">Bizum</option>
+              <option value="Transferencia">Transferencia bancaria</option>
             </select>
           </div>
 
-          <!-- Política -->
           <div class="form-check mb-3">
             <input id="aceptaPoliticas" class="form-check-input"
-                   type="checkbox" formControlName="aceptaPoliticas">
+                   type="checkbox"
+                   formControlName="aceptaPoliticas">
             <label class="form-check-label">
               Acepto las políticas de privacidad *
             </label>
           </div>
 
           <div class="text-center mt-3">
-            <button id="enviarBtn" type="submit"
+            <button id="enviarBtn"
+                    type="submit"
                     class="btn btn-success px-4 w-100"
-                    [disabled]="socioForm.invalid">
+                    disabled>
               Enviar formulario
             </button>
           </div>
 
         </form>
       </div>
-
     </div>
   </div>
 </section>

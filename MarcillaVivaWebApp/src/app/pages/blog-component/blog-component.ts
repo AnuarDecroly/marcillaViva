@@ -1,12 +1,12 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-blog-component',
   standalone: true,
-  imports: [CommonModule, HttpClientModule, RouterLink, RouterLinkActive],
+  imports: [CommonModule, HttpClientModule, RouterLink],
   templateUrl: './blog-component.html',
   styleUrl: './blog-component.css',
 })
