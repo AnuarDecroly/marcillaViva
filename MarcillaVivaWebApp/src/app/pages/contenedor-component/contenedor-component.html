@@ -1,37 +1,45 @@
 <section class="container py-5" *ngIf="contenedor; else cargando">
 
-  <h1 class="mb-3">{{ contenedor.titulo }}</h1>
-  <p class="text-muted">{{ contenedor.fecha | date:'longDate' }}</p>
+  <div class="row align-items-start">
+    <!-- Columna de texto -->
+    <div class="col-lg-7">
+      <h1 class="mb-3">{{ contenedor.titulo }}</h1>
+      <p class="text-muted">{{ contenedor.fecha | date:'longDate' }}</p>
 
-  <img
-    [src]="contenedor.imagen"
-    class="img-fluid rounded mb-4"
-    alt="Imagen contenedor"
-  >
+      <p class="lead" [innerHTML]="contenidoFormateado"></p>
 
-  <p class="lead" [innerHTML]="contenidoFormateado"></p>
+      <div class="d-flex justify-content-between mt-5">
+        <button
+          class="btn btn-outline-secondary"
+          (click)="relatoAnterior()"
+          [disabled]="indiceActual === 0"
+        >
+          ← Anterior
+        </button>
 
-  <div class="d-flex justify-content-between mt-5">
-    <button
-      class="btn btn-outline-secondary"
-      (click)="relatoAnterior()"
-      [disabled]="indiceActual === 0"
-    >
-      ← Anterior
-    </button>
+        <button
+          class="btn btn-outline-secondary"
+          (click)="siguienteRelato()"
+          [disabled]="indiceActual === relatos.length - 1"
+        >
+          Siguiente →
+        </button>
+      </div>
 
-    <button
-      class="btn btn-outline-secondary"
-      (click)="siguienteRelato()"
-      [disabled]="indiceActual === relatos.length - 1"
-    >
-      Siguiente →
-    </button>
+      <a routerLink="/relato" class="btn btn-outline-success mt-4">
+        ← Volver a Relatos
+      </a>
+    </div>
+
+    <!-- Columna de imagen -->
+    <div class="col-lg-5 d-none d-lg-block">
+      <img
+        [src]="contenedor.imagen"
+        class="img-fluid rounded shadow"
+        alt="Imagen contenedor"
+      >
+    </div>
   </div>
-
-  <a routerLink="/relato" class="btn btn-outline-success mt-4">
-    ← Volver a Relatos
-  </a>
 
 </section>
 
