@@ -1,6 +1,6 @@
 {
   "hosting": {
-    "public": "dist/MarcillaVivaWebApp",
+    "public": "dist/MarcillaVivaWebApp/browser",
     "ignore": [
       "firebase.json",
       "**/.*",
