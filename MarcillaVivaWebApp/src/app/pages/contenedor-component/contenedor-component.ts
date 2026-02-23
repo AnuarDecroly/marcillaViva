@@ -29,6 +29,7 @@ export class ContenedorComponent implements OnInit {
       this.indiceActual = this.relatos.findIndex(r => r.id === id);
       this.contenedor = this.relatos[this.indiceActual];
     });
+    
   }
 
   siguienteRelato(): void {
@@ -48,4 +49,5 @@ export class ContenedorComponent implements OnInit {
   get contenidoFormateado(): string {
     return this.contenedor?.contenido.replace(/\n/g, '<br>') || '';
   }
+  
 }

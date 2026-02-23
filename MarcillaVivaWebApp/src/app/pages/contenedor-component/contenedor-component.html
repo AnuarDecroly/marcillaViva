@@ -27,24 +27,38 @@
       </div>
 
       <a routerLink="/relato" class="btn btn-outline-success mt-4">
-        ← Volver a Relatos
+        ← Volver al Rincon
       </a>
     </div>
 
+    
     <!-- Columna de imagen -->
     <div class="col-lg-5 d-none d-lg-block">
       <img
         [src]="contenedor.imagen"
-        class="img-fluid rounded shadow"
-        alt="Imagen contenedor"
+        class="img-fluid rounded shadow mb-5"
+      >
+      <img
+        [src]="contenedor.imagen1"
+        class="img-fluid rounded shadow mb-5"
+      >
+      <img
+        [src]="contenedor.imagen2"
+        class="img-fluid rounded shadow mb-5"
+      >
+      <img
+        [src]="contenedor.imagen3"
+        class="img-fluid rounded shadow mb-5"
       >
     </div>
+    
+    
   </div>
 
 </section>
 
 <ng-template #cargando>
   <div class="container py-5 text-center">
-    <p>Cargando Relatos...</p>
+    <p>Cargando ...</p>
   </div>
 </ng-template>

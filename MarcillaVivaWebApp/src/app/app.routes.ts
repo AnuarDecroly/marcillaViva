@@ -8,6 +8,7 @@ import { BlogComponent } from './pages/blog-component/blog-component';
 import { NoticiaComponent } from './pages/noticia-component/noticia-component';
 import { RelatoComponent } from './pages/relato-component/relato-component';
 import { ContenedorComponent } from './pages/contenedor-component/contenedor-component';
+import { PoliticaPrivacidad } from './pages/politica-privacidad/politica-privacidad';
 
 export const routes: Routes = [
     {path: '', pathMatch: 'full', redirectTo: 'inicio'},
@@ -18,6 +19,7 @@ export const routes: Routes = [
   { path: 'blog', component: BlogComponent },
   { path: 'relato', component: RelatoComponent },
   { path: 'socio', component: SocioComponent },
+  { path: 'Politica', component: PoliticaPrivacidad },
   { path: 'contenedor/:id', component: ContenedorComponent },
   { path: 'noticia/:id', component: NoticiaComponent },
   { path: '**', redirectTo: 'inicio' }
