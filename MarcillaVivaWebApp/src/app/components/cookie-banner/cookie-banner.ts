@@ -1,10 +1,10 @@
 import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common'; // 👈 IMPORTANTE
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-cookie-banner',
-  standalone: true,       // 👈 indica que es standalone
-  imports: [CommonModule], // 👈 necesario para ngIf, ngFor
+  standalone: true,       
+  imports: [CommonModule], 
   templateUrl: './cookie-banner.html',
   styleUrls: ['./cookie-banner.css']
 })
