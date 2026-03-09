@@ -19,7 +19,7 @@ export const routes: Routes = [
   { path: 'blog', component: BlogComponent },
   { path: 'relato', component: RelatoComponent },
   { path: 'socio', component: SocioComponent },
-  { path: 'Politica', component: PoliticaPrivacidad },
+  { path: 'politica-privacidad', component: PoliticaPrivacidad },
   { path: 'contenedor/:id', component: ContenedorComponent },
   { path: 'noticia/:id', component: NoticiaComponent },
   { path: '**', redirectTo: 'inicio' }

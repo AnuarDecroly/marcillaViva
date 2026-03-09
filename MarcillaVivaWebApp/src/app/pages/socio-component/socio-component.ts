@@ -1,11 +1,12 @@
 import { Component, AfterViewInit } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { RouterLink, RouterLinkActive } from '@angular/router';
 import emailjs from '@emailjs/browser';
 
 @Component({
   selector: 'app-socio-component',
   standalone: true,
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule,RouterLink,RouterLinkActive],
   templateUrl: './socio-component.html',
   styleUrl: './socio-component.css',
 })
