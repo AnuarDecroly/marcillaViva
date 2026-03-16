@@ -96,6 +96,47 @@
     </div>
   </section>
 
+  <!-- PROYECTOS REALIZADOS DESDE JSON -->
+  <section class="my-5 container">
+    <h2 class="text-secondary mb-4 text-center">Proyectos realizados</h2>
+
+    <div class="row row-cols-1 row-cols-md-2 g-4">
+
+      <div class="col" *ngFor="let proyecto of proyectos">
+
+        <div class="card h-100 shadow-sm">
+
+          <div class="card-header fw-bold">
+            {{ proyecto.titulo }}
+          </div>
+
+          <div class="card-body">
+
+            <p>{{ proyecto.descripcion }}</p>
+
+            <div *ngIf="proyecto.videos?.length">
+
+              <h6>Vídeos</h6>
+
+              <ul class="mb-0">
+                <li *ngFor="let video of proyecto.videos">
+                  <a [href]="video" target="_blank">
+                    Ver vídeo
+                  </a>
+                </li>
+              </ul>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
   <!-- Galeria de imagenes -->
   <section class="text-center my-5 container">
     <h2 class="text-secondary mb-4">Galería de imagenes</h2>
