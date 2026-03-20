@@ -14,8 +14,6 @@
     <div class="col-md-4" *ngFor="let relato of relatos">
       <div class="card h-100 shadow-sm">
 
-        <img [src]="relato.imagen" class="card-img-top" alt="Imagen relato">
-
         <div class="card-body">
           <h5 class="card-title">{{ relato.titulo }}</h5>
           <small class="text-muted">{{ relato.fecha | date:'longDate' }}</small>
