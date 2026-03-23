@@ -58,7 +58,8 @@
     {
       "titulo": "Mobiliario urbano",
       "descripcion": "Elementos de mobiliario urbano fabricados con madera reciclada de palés: cubre contenedores, jardines verticales, casetas refugio y fotocalls.",
-      "videos": []
+      "videos": [],
+      "imagen": "assets/IMG_9490.JPG"
     },
     {
       "titulo": "La Atalaya de Campos",
@@ -72,8 +73,7 @@
       "descripcion": "Memorial de la ganadería tradicional de subsistencia. Habitan ovejas, burro, cerda, gallinas, ocas, patos, conejos y palomas. Lugar muy visitado por los niños.",
       "dedicado_a": "Mariano Panamá",
       "videos": [
-        "https://youtu.be/Jiq_sMPWpXk",
-        "https://youtube.com/shorts/bK9KxjLCCvo"
+        "https://youtu.be/Jiq_sMPWpXk"
       ]
     },
     {
@@ -110,7 +110,8 @@
     {
       "titulo": "Huerto ecológico",
       "descripcion": "Huerto basado en economía circular donde se producen alimentos para autoconsumo utilizando abono del corral ganadero. También se ofrecen parcelas gratuitas a vecinos.",
-      "videos": []
+      "videos": [],
+      "imagen": "assets/IMG_9825.JPG"
     },
     {
       "titulo": "Digitalización de visitas",

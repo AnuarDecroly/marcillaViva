@@ -104,29 +104,80 @@
 
       <div class="col" *ngFor="let proyecto of proyectos">
 
-        <div class="card h-100 shadow-sm">
+        <div class="card h-100 border-success shadow-sm">
 
-          <div class="card-header fw-bold">
+          <!-- TÍTULO -->
+          <div class="card-header bg-success text-white fw-bold">
             {{ proyecto.titulo }}
           </div>
 
           <div class="card-body">
 
+            <!-- DESCRIPCIÓN -->
             <p>{{ proyecto.descripcion }}</p>
 
-            <div *ngIf="proyecto.videos?.length">
+            <!-- SI HAY VIDEOS -->
+            <div *ngIf="proyecto.videos?.length > 0; else sinVideo">
 
               <h6>Vídeos</h6>
 
-              <ul class="mb-0">
-                <li *ngFor="let video of proyecto.videos">
-                  <a [href]="video" target="_blank">
-                    Ver vídeo
-                  </a>
-                </li>
-              </ul>
+              <!-- SOLO 1 VIDEO -->
+              <div *ngIf="proyecto.videos.length === 1">
+
+                <div class="ratio ratio-16x9">
+                  <iframe [src]="getSafeUrl(proyecto.videos[0])" allowfullscreen>
+                  </iframe>
+                </div>
+
+              </div>
+
+              <!-- VARIOS VIDEOS (CARRUSEL) -->
+              <div *ngIf="proyecto.videos.length > 1">
+
+                <div [id]="'carousel-' + proyecto.titulo.replaceAll(' ', '-')" class="carousel slide">
+
+                  <div class="carousel-inner">
+
+                    <div *ngFor="let video of proyecto.videos; let i = index" class="carousel-item"
+                      [class.active]="i === 0">
+
+                      <div class="ratio ratio-16x9">
+                        <iframe [src]="getSafeUrl(video)" allowfullscreen>
+                        </iframe>
+                      </div>
+
+                    </div>
+
+                  </div>
+
+                  <!-- Flechas -->
+                  <button class="carousel-control-prev" type="button"
+                    [attr.data-bs-target]="'#carousel-' + proyecto.titulo.replaceAll(' ', '-')" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon"></span>
+                  </button>
+
+                  <button class="carousel-control-next" type="button"
+                    [attr.data-bs-target]="'#carousel-' + proyecto.titulo.replaceAll(' ', '-')" data-bs-slide="next">
+                    <span class="carousel-control-next-icon"></span>
+                  </button>
+
+                </div>
+
+              </div>
 
             </div>
+
+            <!-- SI NO HAY VIDEO -->
+            <ng-template #sinVideo>
+
+              <img *ngIf="proyecto.imagen" [src]="proyecto.imagen" class="img-fluid rounded shadow-sm"
+                alt="{{ proyecto.titulo }}">
+
+              <div *ngIf="!proyecto.imagen" class="text-muted text-center">
+                <p>Contenido próximamente</p>
+              </div>
+
+            </ng-template>
 
           </div>
 
@@ -145,17 +196,15 @@
 
 
   <!-- GALERÍA DE VIDEOS -->
- <section class="text-center my-5 container">
-  <h2 class="text-secondary mb-4">Lista de reprodución de nuestro canal</h2>
+  <section class="text-center my-5 container">
+    <h2 class="text-secondary mb-4">Lista de reprodución de nuestro canal</h2>
 
-  <div class="ratio ratio-16x9">
-    <iframe
-      src="https://www.youtube.com/embed/videoseries?list=UULJW3dpkh6TgckSOhCTyQUg"
-      title="Videos de Visita Marcilla"
-      allowfullscreen>
-    </iframe>
-  </div>
-</section>
+    <div class="ratio ratio-16x9">
+      <iframe src="https://www.youtube.com/embed/videoseries?list=UULJW3dpkh6TgckSOhCTyQUg"
+        title="Videos de Visita Marcilla" allowfullscreen>
+      </iframe>
+    </div>
+  </section>
 
 
 

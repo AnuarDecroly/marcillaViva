@@ -24,10 +24,7 @@
         <div class="ratio ratio-4x3 shadow-sm rounded overflow-hidden mb-4">
           <iframe
             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6998.919143345529!2d-4.401470525461259!3d42.31803909071878!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd462d52db592c4d%3A0xd719d3522fc8ccd1!2s34469%20Marcilla%20de%20Campos%2C%20Palencia!5e1!3m2!1ses!2ses!4v1763483032994!5m2!1ses!2ses"
-            style="border:0;"
-            allowfullscreen
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade">
+            style="border:0;" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade">
           </iframe>
         </div>
 
@@ -45,30 +42,24 @@
             </ul>
 
             <!-- Redes sociales -->
-            <div class="d-none d-md-flex justify-content-center gap-4 fs-3 pt-2 border-top">
-              <a target="_blank"
-                 href="https://chat.whatsapp.com/CmPFDwUOBe8FtuSssmGcHZ?mode=wwt"
-                 class="text-success">
+            <div class="d-flex justify-content-center gap-4 fs-3 pt-2 border-top">
+
+              <a target="_blank" href="https://chat.whatsapp.com/CmPFDwUOBe8FtuSssmGcHZ?mode=wwt" class="text-success">
                 <i class="bi bi-whatsapp"></i>
               </a>
 
-              <a target="_blank"
-                 href="https://www.instagram.com/visitamarcilla/"
-                 class="text-danger">
+              <a target="_blank" href="https://www.instagram.com/visitamarcilla/" class="text-danger">
                 <i class="bi bi-instagram"></i>
               </a>
 
-              <a target="_blank"
-                 href="https://www.youtube.com/channel/UCLJW3dpkh6TgckSOhCTyQUg"
-                 class="text-danger">
+              <a target="_blank" href="https://www.youtube.com/channel/UCLJW3dpkh6TgckSOhCTyQUg" class="text-danger">
                 <i class="bi bi-youtube"></i>
               </a>
 
-              <a target="_blank"
-                 href="https://www.tiktok.com/@visitamarcilla?is_from_webapp=1&sender_device=pc"
-                 class="text-dark">
+              <a target="_blank" href="https://www.tiktok.com/@visitamarcilla" class="text-dark">
                 <i class="bi bi-tiktok"></i>
               </a>
+
             </div>
           </div>
         </div>
@@ -77,10 +68,7 @@
 
       <!-- FORMULARIO -->
       <div class="col-md-5">
-        <form
-          class="p-4 shadow-sm border rounded bg-light"
-          (submit)="sendEmail($event)"
-        >
+        <form class="p-4 shadow-sm border rounded bg-light" (submit)="sendEmail($event)">
 
           <h3 class="text-center text-secondary mb-3">
             <i class="bi bi-envelope-paper-heart text-success me-2"></i>
@@ -89,41 +77,22 @@
 
           <div class="mb-4">
             <label class="form-label">Tu nombre *</label>
-            <input
-              type="text"
-              name="user_name"
-              class="form-control"
-              placeholder="Escribe tu nombre"
-              required>
+            <input type="text" name="user_name" class="form-control" placeholder="Escribe tu nombre" required>
           </div>
 
           <div class="mb-4">
             <label class="form-label">Tu correo electrónico *</label>
-            <input
-              type="email"
-              name="user_email"
-              class="form-control"
-              placeholder="correo@ejemplo.com"
-              required>
+            <input type="email" name="user_email" class="form-control" placeholder="correo@ejemplo.com" required>
           </div>
 
           <div class="mb-3">
             <label class="form-label">Asunto *</label>
-            <input
-              type="text"
-              name="subject"
-              class="form-control"
-              placeholder="Motivo del mensaje"
-              required>
+            <input type="text" name="subject" class="form-control" placeholder="Motivo del mensaje" required>
           </div>
 
           <div class="mb-3">
             <label for="message" class="form-label">Tu mensaje (opcional)</label>
-            <textarea
-              name="message"
-              class="form-control"
-              rows="4"
-              placeholder="Escribe tu mensaje aquí…">
+            <textarea name="message" class="form-control" rows="4" placeholder="Escribe tu mensaje aquí…">
             </textarea>
           </div>
 
