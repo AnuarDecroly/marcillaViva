@@ -9,9 +9,11 @@ import { NoticiaComponent } from './pages/noticia-component/noticia-component';
 import { RelatoComponent } from './pages/relato-component/relato-component';
 import { ContenedorComponent } from './pages/contenedor-component/contenedor-component';
 import { PoliticaPrivacidad } from './pages/politica-privacidad/politica-privacidad';
+import { Error404 } from './error404/error404';
 
 export const routes: Routes = [
-    {path: '', pathMatch: 'full', redirectTo: 'inicio'},
+  {path: '', pathMatch: 'full', redirectTo: 'inicio'},
+  { path: 'Error404', component: Error404},
   { path: 'inicio', component: HomeComponent},
   { path: 'nosotros', component: AboutUsComponent },
   { path: 'proyectos', component: ProjectsComponent },
@@ -22,5 +24,5 @@ export const routes: Routes = [
   { path: 'politica-privacidad', component: PoliticaPrivacidad },
   { path: 'contenedor/:id', component: ContenedorComponent },
   { path: 'noticia/:id', component: NoticiaComponent },
-  { path: '**', redirectTo: 'inicio' }
+  { path: '**', redirectTo: 'Error404' }
 ];

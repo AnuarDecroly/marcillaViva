@@ -7,6 +7,7 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
   templateUrl: './nav-bar-component.html',
   styleUrls: ['./nav-bar-component.css'],
 })
+
 export class NavBarComponent implements AfterViewInit {
 
   ngAfterViewInit(): void {
