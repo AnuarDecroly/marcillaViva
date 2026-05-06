@@ -45,7 +45,8 @@ body {
 
 /* ===== Hero ===== */
 .hero {
-    height: 70vh;
+    height: 50vh;
+    /* antes 70vh */
     background: url('assets/IMG_8740.JPG');
     background-size: cover;
     background-position: top;
@@ -104,6 +105,8 @@ body {
 @media (max-width: 768px) {
     .hero h1 {
         font-size: 2rem;
+        height: 30vh;
+
     }
 }
 
