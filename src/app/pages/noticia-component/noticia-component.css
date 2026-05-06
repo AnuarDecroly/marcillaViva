@@ -1,0 +1,10 @@
+/* Estilo para limitar el tamaño de la imagen */
+.img {
+    max-width: 200px; /* Puedes ajustar este valor según prefieras */
+    width: 100%;      /* Para que sea responsiva en móviles */
+    height: auto;     /* Mantiene la proporción */
+    display: block;   /* Elimina espacios en blanco extra abajo */
+    margin: 0 auto;   /* Centra la imagen si quieres que no esté a la izquierda */
+    max-height: 400px; /* Evita que imágenes verticales sean infinitas */
+    object-fit: cover; /* Recorta ligeramente si es necesario para mantener la estética */
+}

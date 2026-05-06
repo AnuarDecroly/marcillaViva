@@ -1,0 +1,32 @@
+<!-- HERO -->
+<header class="hero text-dark p-6 mb-4 text-center text-dark-emphasis">
+  <div class="container">
+    <h1>ASOCIACIÓN MARCILLA VIVA</h1>
+  </div>
+</header>
+
+<!-- relatos -->
+<section class="container py-5">
+  <h2 class="text-center mb-4">Rincon literario</h2>
+
+  <div class="row g-4">
+
+    <div class="col-md-4" *ngFor="let relato of relatos">
+      <div class="card h-100 shadow-sm">
+
+        <div class="card-body">
+          <h5 class="card-title">{{ relato.titulo }}</h5>
+          <small class="text-muted">{{ relato.fecha | date:'longDate' }}</small>
+          <p class="card-text mt-2">{{ relato.descripcion }}</p>
+          <img [src]="relato.imagen" class="card-img-top" alt="Imagen noticia">
+
+          <a [routerLink]="['/contenedor', relato.id]" class="btn btn-outline-success btn-sm mt-2">
+            Leer más
+          </a>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>

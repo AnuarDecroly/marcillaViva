@@ -1,0 +1,30 @@
+/* Desktop / Laptop (por defecto Bootstrap) */
+.mb-3 {
+  margin-bottom: 3.5rem !important;
+}
+
+@media (max-width:  1399.98px) {
+  .mb-3 {
+    margin-bottom: 2.2rem !important;
+  }
+}
+
+
+@media (max-width: 1199.98px) {
+  .mb-3 {
+    margin-bottom: 0.7rem !important;
+  }
+}
+
+/* Tablet */
+@media (max-width: 991.98px) {
+  .mb-3 {
+    margin-bottom: 0.2rem !important;
+  }
+  
+}
+
+label {
+  white-space: normal;
+}
+
