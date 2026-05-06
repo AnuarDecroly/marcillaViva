@@ -45,7 +45,7 @@ body {
 
 /* ===== Hero ===== */
 .hero {
-    height: 60vh;
+    height: 65vh;
     /* antes 70vh */
     background: url('assets/IMG_8740.JPG');
     background-size: cover;
