@@ -1,4 +1,4 @@
-<section class="container py-5" *ngIf="noticia; else cargando">
+<section class="container my-2" *ngIf="noticia; else cargando">
 
   <h1 class="mb-3">{{ noticia.titulo }}</h1>
   <p class="text-muted">{{ noticia.fecha | date:'longDate' }}</p>
