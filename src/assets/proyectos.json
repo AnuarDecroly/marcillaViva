@@ -56,17 +56,23 @@
     ]
   },
   {
+    "titulo": "La Atalaya de Campos",
+    "contenido": "Mirador construido en el alto de las bodegas para poner en valor el paisaje. Está ilustrado con carteles informativos y construido con postes de telefonía, madera de palés y hierro forjado.",
+    "videos": [
+      "https://youtu.be/2utkgjAbpM4"
+    ]
+  },
+  {
     "titulo": "Mobiliario urbano",
     "contenido": "Elementos de mobiliario urbano fabricados con madera reciclada de palés: cubre contenedores, jardines verticales, casetas refugio y fotocalls.",
     "videos": [],
     "imagen": "assets/IMG_1369.JPG"
   },
   {
-    "titulo": "La Atalaya de Campos",
-    "contenido": "Mirador construido en el alto de las bodegas para poner en valor el paisaje. Está ilustrado con carteles informativos y construido con postes de telefonía, madera de palés y hierro forjado.",
-    "videos": [
-      "https://youtu.be/2utkgjAbpM4"
-    ]
+    "titulo": "Huerto ecológico",
+    "contenido": "Huerto basado en economía circular donde se producen alimentos para autoconsumo utilizando abono del corral ganadero. También se ofrecen parcelas gratuitas a vecinos.",
+    "videos": [],
+    "imagen": "assets/huerto.png"
   },
   {
     "titulo": "Corral ganadero",
@@ -106,12 +112,6 @@
       "https://youtu.be/OcN6cNhmIS8",
       "https://youtu.be/NU6pDENIGWY"
     ]
-  },
-  {
-    "titulo": "Huerto ecológico",
-    "contenido": "Huerto basado en economía circular donde se producen alimentos para autoconsumo utilizando abono del corral ganadero. También se ofrecen parcelas gratuitas a vecinos.",
-    "videos": [],
-    "imagen": "assets/huerto_1.jpeg"
   },
   {
     "titulo": "Digitalización de visitas",
