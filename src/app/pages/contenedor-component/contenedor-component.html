@@ -4,55 +4,36 @@
     <!-- Columna de texto -->
     <div class="col-lg-7">
       <h1 class="mb-3">{{ contenedor.titulo }}</h1>
-      <p class="text-muted">{{ contenedor.fecha | date:'longDate' }}</p>
+      <!-- <p class="text-muted">{{ contenedor.fecha | date:'longDate' }}</p> -->
 
       <p class="lead" [innerHTML]="contenidoFormateado"></p>
 
       <div class="d-flex justify-content-between mt-5">
-        <button
-          class="btn btn-outline-secondary"
-          (click)="relatoAnterior()"
-          [disabled]="indiceActual === 0"
-        >
+        <button class="btn btn-outline-secondary" (click)="relatoAnterior()" [disabled]="indiceActual === 0">
           ← Anterior
         </button>
 
-        <button
-          class="btn btn-outline-secondary"
-          (click)="siguienteRelato()"
-          [disabled]="indiceActual === relatos.length - 1"
-        >
+        <button class="btn btn-outline-secondary" (click)="siguienteRelato()"
+          [disabled]="indiceActual === relatos.length - 1">
           Siguiente →
         </button>
       </div>
 
-      <a routerLink="/relato" class="btn btn-outline-success mt-4">
+      <a routerLink="/relatos" class="btn btn-outline-success mt-4">
         ← Volver al Rincon
       </a>
     </div>
 
-    
+
     <!-- Columna de imagen -->
     <div class="col-lg-5 d-none d-lg-block">
-      <img
-        [src]="contenedor.imagen"
-        class="img-fluid rounded shadow mb-5"
-      >
-      <img
-        [src]="contenedor.imagen1"
-        class="img-fluid rounded shadow mb-5"
-      >
-      <img
-        [src]="contenedor.imagen2"
-        class="img-fluid rounded shadow mb-5"
-      >
-      <img
-        [src]="contenedor.imagen3"
-        class="img-fluid rounded shadow mb-5"
-      >
+      <img [src]="contenedor.imagen" class="img-fluid rounded shadow mb-5">
+      <img [src]="contenedor.imagen1" class="img-fluid rounded shadow mb-5">
+      <img [src]="contenedor.imagen2" class="img-fluid rounded shadow mb-5">
+      <img [src]="contenedor.imagen3" class="img-fluid rounded shadow mb-5">
     </div>
-    
-    
+
+
   </div>
 
 </section>

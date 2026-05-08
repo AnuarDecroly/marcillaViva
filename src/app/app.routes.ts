@@ -12,17 +12,17 @@ import { PoliticaPrivacidad } from './pages/politica-privacidad/politica-privaci
 import { Error404 } from './error404/error404';
 
 export const routes: Routes = [
-  {path: '', pathMatch: 'full', redirectTo: 'inicio'},
-  { path: 'Error404', component: Error404},
-  { path: 'inicio', component: HomeComponent},
-  { path: 'nosotros', component: AboutUsComponent },
-  { path: 'proyectos', component: ProjectsComponent },
-  { path: 'contacto', component: ContactComponent },
-  { path: 'blog', component: BlogComponent },
-  { path: 'relato', component: RelatoComponent },
-  { path: 'socio', component: SocioComponent },
-  { path: 'politica-privacidad', component: PoliticaPrivacidad },
-  { path: 'contenedor/:id', component: ContenedorComponent },
-  { path: 'noticia/:id', component: NoticiaComponent },
-  { path: '**', redirectTo: 'Error404' }
+    { path: '', pathMatch: 'full', redirectTo: 'inicio' },
+    { path: 'Error404', component: Error404 },
+    { path: 'inicio', component: HomeComponent },
+    { path: 'nosotros', component: AboutUsComponent },
+    { path: 'proyectos', component: ProjectsComponent },
+    { path: 'contacto', component: ContactComponent },
+    { path: 'blog', component: BlogComponent },
+    { path: 'relatos', component: RelatoComponent },
+    { path: 'socio', component: SocioComponent },
+    { path: 'politica-privacidad', component: PoliticaPrivacidad },
+    { path: 'relato/:id', component: ContenedorComponent },
+    { path: 'noticia/:id', component: NoticiaComponent },
+    { path: '**', redirectTo: 'Error404' }
 ];

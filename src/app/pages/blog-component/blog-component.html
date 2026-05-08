@@ -10,8 +10,8 @@
   <h2 class="text-secondary mb-4 text-center">Noticias</h2>
 
   <div class="row g-4">
-
-    <div class="col-md-4" *ngFor="let noticia of noticias">
+    @for(noticia of noticias;track noticia.fecha){
+    <div class="col-md-4">
       <!-- cambiar a @for y cambiar el orden -->
       <div class="card h-100 shadow-sm">
 
@@ -28,6 +28,7 @@
         </div>
       </div>
     </div>
+    }
 
   </div>
 </section>
