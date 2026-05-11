@@ -32,5 +32,15 @@ export const NOTICIAS: Noticia[] = [
         "descripcion": "",
         "contenido": "Población - 30 habitantes | Reclamo - su burro Roque que ha dado la vuelta al mundo gracias a un video de TikTok con 3 millones de visitas | Otras cosas típicas - la iniciativa Marcilla Viva para que la tradición no desaparezca, su iglesia del siglo XVII y el vino hecho por sus vecinos, premio al Mejor vino de Palencia.",
         "imagen": "assets/IMG_8740.JPG"
-    }
+    },
+
+    {
+        "id": 5,
+        "titulo": "Colaboración entre la Fundación Natural de Castilla y León y la Asociación Marcilla Viva",
+        "fecha": "2026-05-11",
+        "descripcion": "",
+        "contenido": "La Fundación del Patrimonio Natural de Castilla y León y la Asociación Marcilla Viva colaborarán en un proyecto destinado a la mejora y conservación de los humedales de Marcilla de Campos, concretamente de la Laguna y Pozocuende, enclaves de gran valor ecológico para la comarca.\n\nLa iniciativa contempla diversas actuaciones orientadas a la recuperación ambiental de estas zonas húmedas, favoreciendo la biodiversidad y la presencia de aves acuáticas y otras especies ligadas a estos ecosistemas.\n\nAdemás, el proyecto buscará sensibilizar a la población local sobre la importancia de conservar los humedales como espacios clave para el equilibrio ambiental y la lucha contra el cambio climático.\n\nDesde ambas entidades destacan que esta colaboración permitirá reforzar la protección de un entorno natural singular y contribuirá también al desarrollo sostenible y al impulso del patrimonio natural de Marcilla de Campos.",
+        "imagen": "assets/laguna2.jpg"
+    },
+
 ];
