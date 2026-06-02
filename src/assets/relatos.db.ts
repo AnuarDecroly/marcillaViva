@@ -34,7 +34,7 @@ export const RELATOS: Relato[] = [
         "id": 5,
         "titulo": "A LA FUENTE DE MARCILLA",
         "contenido": "En la plaza de mi pueblo un edificio destaca. Tiene siglos de historia, y yo no quiero olvidarla. Que era fuente de vida, de encuentro y de palabras. Corazón de un pueblo vivo con latidos de zancada, líquida sangre incolora que llegaba a cada casa. Aquel pilón centenario no se encuentra donde estaba, que ya no hay mulas ni vacas, ni chiguitos que lo saltan. Frecuente sitio de juegos, piedras de afilar navajas. En su lugar ahora hay flores, ramas verdes de esperanza. Si giras la manivela vuelve a salir aquella agua. Vuelva la vida a este pueblo, que sobrado está de calma. Milagro de primavera. Marcilla, ¡levántate y anda! \n\n Festgil marcillasolidaria@gmail.com",
-        "imagen": "assets/fuente2.JPG"
+        "imagen": "assets/fuente2.jpeg"
     },
     {
         "id": 6,
