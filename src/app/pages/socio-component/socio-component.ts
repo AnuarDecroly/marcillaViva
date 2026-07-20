@@ -27,7 +27,7 @@ export class SocioComponent implements AfterViewInit {
             domicilio: [''],
             email: [''],
             telefono: [''],
-            formaPago: [''],
+            // formaPago: [''],
             aceptaPoliticas: [false],
         });
     }
@@ -63,10 +63,10 @@ export class SocioComponent implements AfterViewInit {
 
     verificarFormulario() {
         const campos = [
-            { id: 'nombre', pattern: /^[A-ZÁÉÍÓÚÑ ]+$/ },
-            { id: 'apellidos', pattern: /^[A-ZÁÉÍÓÚÑ ]+$/ },
+            // { id: 'nombre', pattern: /^[A-ZÁÉÍÓÚÑ ]+$/ },
+            // { id: 'apellidos', pattern: /^[A-ZÁÉÍÓÚÑ ]+$/ },
             //   { id: 'dni', pattern: /^\d{8}[A-Za-z]$/ },
-            { id: 'domicilio', pattern: /^[A-Z0-9ÁÉÍÓÚÑ ]+$/ },
+            // { id: 'domicilio', pattern: /^[A-Z0-9ÁÉÍÓÚÑ ]+$/ },
             { id: 'email', pattern: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/ },
             { id: 'telefono', pattern: /^\d{9}$/ }
         ];
@@ -102,7 +102,7 @@ export class SocioComponent implements AfterViewInit {
                 domicilio: this.socioForm.value.domicilio,
                 email: this.socioForm.value.email,
                 telefono: this.socioForm.value.telefono,
-                forma_pago: this.socioForm.value.formaPago
+                // forma_pago: this.socioForm.value.formaPago
             };
 
             emailjs.send(
