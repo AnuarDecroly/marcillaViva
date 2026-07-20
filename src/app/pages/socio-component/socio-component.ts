@@ -47,7 +47,7 @@ export class SocioComponent implements AfterViewInit {
             const el = document.getElementById(id) as HTMLInputElement;
             if (el) {
                 el.addEventListener('blur', () => {
-                    // if (upper) convertirAMayusculas(el);
+                    if (upper) convertirAMayusculas(el);
                     this.verificarFormulario();
                 });
             }
