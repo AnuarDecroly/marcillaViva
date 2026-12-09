@@ -57,7 +57,7 @@ export const NOTICIAS: Noticia[] = [
         "titulo": "¡Marcilla Viva galardonada en CONAMA 2026!",
         "fecha": "2026-12-01",
         "descripcion": "",
-        "contenido": "Desde la Asociación Cultural Marcilla Viva estamos de enhorabuena y queremos compartir una gran noticia con todos nuestros vecinos, socios y amigos: hemos sido galardonados en los Premios CONAMA 2026 a la Sostenibilidad de Pequeños y Medianos Municipios. Nuestro proyecto, Turismo Educativo-Ambiental, ha obtenido el reconocimiento del voto popular dentro de la categoría de localidades de menos de 5.000 habitantes.",
+        "contenido": "Desde la Asociación Cultural Marcilla Viva estamos de enhorabuena y queremos compartir una gran noticia con todos nuestros vecinos, socios y amigos: hemos sido galardonados en los Premios CONAMA 2026 a la Sostenibilidad de Pequeños y Medianos Municipios. Nuestro proyecto, Turismo Educativo-Ambiental, ha obtenido el reconocimiento del voto popular dentro de la categoría de localidades de menos de 5.000 habitantes. /n/n Este galardón, impulsado por la Fundación Conama en el marco del Congreso Nacional del Medio Ambiente, supone un respaldo a nivel nacional para la labor que venimos desarrollando en Marcilla de Campos. Con nuestra iniciativa buscamos poner en valor y recuperar el patrimonio natural y cultural de nuestro entorno, demostrando que los pequeños pueblos de la Tierra de Campos tienen mucho que aportar en materia de educación ambiental, sostenibilidad y dinamización rural.",
         "imagen": "assets/CONAMA.jpg"
     },
 
