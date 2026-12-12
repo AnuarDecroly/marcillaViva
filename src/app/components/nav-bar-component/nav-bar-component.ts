@@ -31,8 +31,7 @@ function isChristmasThemeActive(): boolean {
       content: '';
       position: absolute;
       top: 50%;
-      /* El círculo verde queda a la izquierda del centro del PNG. */
-      left: calc(50% - 1.5px);
+      left: 50%;
       transform: translate(-50%, -50%);
       width: 56px;
       height: 56px;
