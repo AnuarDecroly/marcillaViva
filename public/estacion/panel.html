@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estación meteorológica · Marcilla Viva</title>
+<style>
+:root{font:16px system-ui,-apple-system,"Segoe UI",sans-serif;color:#212529;background:#fff;--green:#146c43;--line:#dee2e6;--muted:#565e64}
+*{box-sizing:border-box}body{margin:0} [hidden]{display:none!important}
+a{color:var(--green)}button,input{font:inherit}button{cursor:pointer} a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #289865;outline-offset:3px}
+.wrap{width:min(1120px,100% - 32px);margin-inline:auto}
+.top,footer{background:#212529;color:#fff}.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:70px}.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:650}.brand img{width:46px;height:46px}.top nav{display:flex;gap:clamp(10px,4vw,36px)}.top nav a{color:#fff;text-decoration:none;padding:7px 0;border-bottom:2px solid transparent}.top nav a[aria-current]{border-color:#28ef74}
+.hero{background-color:#3d504b;background-image:linear-gradient(90deg,rgba(18,31,34,.85),rgba(18,31,34,.36)),url('https://www.marcillaviva.es/media/IMG_8740-ADG4BDEP.JPG');background-position:center 45%;background-size:cover;color:white}
+.hero .wrap{padding-block:clamp(25px,5vw,55px)}.hero p{margin:0 0 6px;font-weight:600}.hero h1{font-size:clamp(1.9rem,4.4vw,3rem);font-weight:550;margin:0;line-height:1.13}
+main.wrap{padding-block:22px 40px;flex:1 0 auto}h2{font-size:clamp(1.35rem,3vw,1.8rem);font-weight:600;margin:0 0 .4rem}.status{background:#f8f9fa;border:1px solid var(--line);border-radius:6px;color:var(--muted);padding:10px 14px;margin:0 0 20px;font-size:.92rem}.meta,.sub{color:var(--muted);margin:0 0 14px}.meta{font-size:.92rem}
+.readings{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 26px}.card{border:1px solid var(--line);border-radius:7px;padding:14px 16px;box-shadow:0 2px 6px #2125290a}.card dt{font-weight:650;color:var(--muted)}dd{margin:0}.measure{display:block;font-size:clamp(1.5rem,4vw,2.1rem);font-weight:650;line-height:1.22;margin:.25rem 0;font-variant-numeric:tabular-nums}.measure small{font-size:.85rem;white-space:nowrap}.detail{font-size:.88rem;color:var(--muted)}
+.panel{border:1px solid var(--line);border-radius:8px;overflow:hidden}.panel-body{padding:clamp(14px,3vw,24px)}.calc{display:grid;grid-template-columns:1.45fr 1fr}.result{padding:clamp(14px,3vw,24px);background:#edf6f1;border-left:1px solid #d5e8db}.result strong{color:var(--green)}.result p{margin:0 0 .55rem}.result a{font-weight:650}.buttons{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}.btn{display:inline-block;background:#fff;border:1px solid var(--green);color:var(--green);border-radius:6px;padding:.45rem .7rem;text-decoration:none}.btn:hover,.btn[aria-pressed=true],.solid{background:var(--green);color:white}.form{display:flex;flex-wrap:wrap;gap:10px;align-items:end}.form label{display:grid;gap:4px;flex:1 1 124px;font-size:.9rem;font-weight:600}.form input{width:100%;min-width:0;padding:7px;border:1px solid #adb5bd;border-radius:6px;background:#fff}.error{color:#9e2525;margin:.6rem 0 0}
+canvas{display:block;width:100%;height:265px;margin-block:12px}.summary{min-height:1.3em;color:var(--muted)}details{margin-top:16px}summary{cursor:pointer;color:var(--green);font-weight:600}.table-wrap{max-height:18rem;overflow:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:.45rem;border-bottom:1px solid var(--line)}
+footer .wrap{padding-block:18px;display:flex;align-items:center;gap:12px;font-size:.88rem}footer img{width:34px;height:34px}
+@media(max-width:680px){.readings{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.calc{grid-template-columns:1fr}.result{border-left:0;border-top:1px solid #d5e8db}.brand span{display:none}.card{padding:12px}.hero .wrap{padding-block:24px}}
+:root{color-scheme:light;--surface:#fff;--soft:#f8f9fa;--result:#edf6f1;--grid:#dee2e6;--high:#a94700;--low:#1759a5;--alert:#9e2525}
+:root[data-theme=dark]{color-scheme:dark;color:#edf0f2;background:#171b20;--surface:#21272e;--soft:#242a30;--muted:#c0c8d0;--line:#46515c;--green:#84dfac;--result:#20342b;--grid:#46515c;--high:#ffad70;--low:#8bc0ff;--alert:#ff9b9b}
+.top-actions{display:flex;align-items:center;gap:clamp(10px,3vw,26px)}
+.theme-button{background:transparent;color:#fff;border:1px solid #aeb8bf;border-radius:6px;padding:.4rem .55rem;white-space:nowrap;line-height:1.2}
+.status{background:var(--soft)}.panel,.card{background:var(--surface)}.result{background:var(--result);border-color:var(--line)}.form input{background:var(--surface);color:inherit}.error{color:var(--alert)}
+:root[data-theme=dark] .btn{background:var(--surface)}
+:root[data-theme=dark] .btn:hover,:root[data-theme=dark] .btn[aria-pressed=true],:root[data-theme=dark] .solid{background:var(--green);color:#102719}
+.readings{grid-template-columns:repeat(3,minmax(0,1fr))}
+.split{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px}
+.side{border-left:1px solid var(--line);padding-left:10px;display:grid;gap:5px;font-size:.81rem;font-variant-numeric:tabular-nums}
+.side small{display:block;color:var(--muted);font-size:inherit}.side .high{color:var(--high)}.side .low{color:var(--low)}
+.compass{position:relative;width:65px;height:65px;border:1px solid var(--line);border-radius:50%;font-size:.62rem;color:var(--muted);font-weight:700}
+.compass b{position:absolute}.north{top:0;left:50%;translate:-50% 0}.south{bottom:0;left:50%;translate:-50% 0}.west{left:3px;top:50%;translate:0 -50%}.east{right:3px;top:50%;translate:0 -50%}
+.needle{position:absolute;inset:14px;rotate:315deg;background:var(--green);clip-path:polygon(50% 0,77% 49%,57% 38%,57% 91%,43% 91%,43% 38%,23% 49%)}
+@media(max-width:870px){.readings{grid-template-columns:repeat(2,minmax(0,1fr))}.readings .card:last-child{grid-column:1/-1}}
+@media(max-width:530px){.readings{grid-template-columns:minmax(0,1fr)}.readings .card:last-child{grid-column:auto}.side{min-width:105px}.top .wrap{gap:6px}.top-actions{gap:10px}.top nav{gap:10px}.theme-button,.top nav a{font-size:.86rem}}
+
+.weather-phrase{margin-top:5px;font-weight:650;color:var(--green)}
+.rain-reading{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.rain-icon{position:relative;display:inline-block;width:49px;height:48px;flex:none;color:#2875ac}
+:root[data-theme=dark] .rain-icon{color:#8bc0ff}
+.rain-cloud{position:absolute;top:15px;left:4px;width:40px;height:12px;background:var(--muted);border-radius:12px;opacity:.72}
+.rain-cloud::before,.rain-cloud::after{content:"";position:absolute;background:inherit;border-radius:50%}
+.rain-cloud::before{width:20px;height:20px;bottom:2px;left:4px}.rain-cloud::after{width:16px;height:16px;bottom:2px;right:4px}
+.rain-drops{position:absolute;top:30px;left:5px;right:5px;display:flex;justify-content:center;gap:4px}
+.rain-drops i{width:2px;height:var(--drop-length,6px);background:currentColor;border-radius:3px;transform:rotate(22deg)}
+.rain-drops i:nth-child(even){margin-top:3px}
+.rain-demo{font-size:.82rem;margin-top:8px}.rain-demo summary{font-weight:500}.rain-demo select{max-width:100%;margin-top:5px;font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:4px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><span class="brand">Meteorología</span><div class="top-actions"><nav aria-label="Estación meteorológica"><a id="station-link" href="#estacion">Estación</a><a id="history-link" href="#historico">Histórico</a></nav><button class="theme-button" id="theme-button" type="button">Modo oscuro</button></div></div></header>
+<div class="hero"><div class="wrap"><p>Marcilla de Campos, Palencia</p><h1>Estación meteorológica</h1></div></div>
+<main class="wrap">
+<p class="status" id="live-status" role="status">Conectando con Ecowitt…</p>
+<section id="station" aria-labelledby="station-title">
+<h2 id="station-title">Ahora en Marcilla</h2><p class="meta"><time id="reading-time">Esperando lecturas…</time></p>
+<dl class="readings">
+<div class="card"><dt>Temperatura</dt><dd class="split"><div><strong class="measure"><span id="live-temp">—</span> <small>°C</small></strong><div class="detail">Humedad · <span id="live-humidity">—</span></div></div><div class="side"><small>Últimas 24 h</small><strong class="high">Máx. <span id="temp-max"></span></strong><strong class="low">Mín. <span id="temp-min"></span></strong></div></dd></div>
+<div class="card"><dt>Viento</dt><dd class="split"><div><strong class="measure"><span id="wind-speed"></span> <small>km/h</small></strong><div class="detail weather-phrase" id="wind-phrase"></div><div class="detail"><span id="wind-detail">Sin datos</span></div></div><div class="compass" aria-hidden="true"><b class="north">N</b><b class="east">E</b><b class="south">S</b><b class="west">O</b><i class="needle" id="wind-needle" hidden></i></div></dd></div>
+<div class="card"><dt>Lluvia</dt><dd class="split"><div><div class="rain-reading"><strong class="measure"><span id="rain-rate"></span> <small>L/m²/h</small></strong><span class="rain-icon" id="rain-icon" aria-hidden="true"><i class="rain-cloud"></i><span class="rain-drops" id="rain-drops"></span></span></div><div class="detail weather-phrase" id="rain-phrase" aria-live="polite"></div></div><div class="side"><strong id="rain-24">— · 24 h</strong><strong id="rain-7"></strong><strong id="rain-30"></strong></div></dd></div>
+</dl>
+<section class="panel calc" aria-labelledby="rain-title"><div class="panel-body"><h2 id="rain-title">Lluvia entre fechas</h2><p class="sub">Total acumulado, con ambas fechas incluidas.</p>
+<div class="buttons" id="presets"><button class="btn" type="button" data-days="1">Hoy</button><button class="btn" type="button" data-days="7">Últimos 7 días</button><button class="btn" type="button" data-days="month">Este mes</button></div>
+<form id="station-form" class="form"><label>Fecha de inicio <input type="date" name="start" required></label><label>Fecha de fin <input type="date" name="end" required></label><button class="btn solid">Calcular</button></form>
+<p class="error" id="station-error" role="alert" hidden></p></div>
+<div class="result"><p id="station-result" aria-live="polite"></p><a id="rain-link" href="#historico">Ver lluvia por días</a></div>
+</section>
+</section>
+<section id="history" aria-labelledby="history-title" hidden>
+<h2 id="history-title">Histórico</h2>
+<div class="buttons" aria-label="Variable" role="group"><button class="btn" type="button" id="temperature-tab">Temperatura</button><button class="btn" type="button" id="rain-tab">Lluvia</button></div>
+<div class="panel panel-body">
+<div id="temperature-controls" class="buttons" aria-label="Periodo de temperatura" role="group"><button class="btn" data-hours="24">24 horas</button><button class="btn" data-hours="168">7 días</button></div>
+<form id="history-form" class="form" hidden><label>Fecha de inicio <input type="date" name="start" required></label><label>Fecha de fin <input type="date" name="end" required></label><button class="btn solid">Ver periodo</button></form>
+<p id="history-error" class="error" role="alert" hidden></p><p class="summary" id="chart-summary" aria-live="polite"></p>
+<canvas id="chart" role="img"></canvas><details><summary>Ver datos en tabla</summary><div class="table-wrap"><table><thead><tr><th scope="col">Fecha</th><th scope="col" id="value-heading">Valor</th></tr></thead><tbody id="chart-data"></tbody></table></div></details>
+</div></section>
+</main>
+
+<script type="module">
+import { ecowittConfigured, getWeather } from './ecowitt.mjs';
+const $ = id => document.getElementById(id);
+const day = 86400000; let today, first, rain = {}, series = {};
+const fmt = new Intl.NumberFormat('es-ES',{maximumFractionDigits:1});
+const dateFmt = new Intl.DateTimeFormat('es-ES',{day:'numeric',month:'short',timeZone:'UTC'});
+const timeFmt = new Intl.DateTimeFormat('es-ES',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Madrid'});
+const iso = ms => new Date(ms).toISOString().slice(0,10);
+const rangeText = (a,b) => a === b ? dateFmt.format(new Date(a)) : dateFmt.format(new Date(a)) + ' – ' + dateFmt.format(new Date(b));
+const stationForm = $('station-form'), historyForm = $('history-form');
+let selection, historySelection, hours = 24, mode = 'temperature';
+function fields(form, range) { form.elements.start.value=range[0]; form.elements.end.value=range[1]; }
+function readDates(form, error) {
+  const values = [form.elements.start.value,form.elements.end.value];
+  const valid = today && values.every(v => /^\d{4}-\d{2}-\d{2}$/.test(v) && v >= first && v <= today) && values[0] <= values[1];
+  error.hidden = valid;
+  if (!valid) error.textContent='Elija fechas válidas dentro del histórico, en orden';
+  return valid ? values : null;
+}
+function daily(a,b) {
+  const rows=[];
+  for(let t=Date.parse(a);t<=Date.parse(b);t+=day) rows.push({label:dateFmt.format(t), value:rain[iso(t)]?.v ?? null, provisional:rain[iso(t)]?.source === "provisional", time:rain[iso(t)]?.t});
+  return rows;
+}
+function rainTotal(rows) {
+  const measured=rows.filter(row=>row.value!==null), missing=rows.filter(row=>row.value===null);
+  return {value:measured.length ? measured.reduce((sum,row)=>sum+row.value,0) : null, missing, provisional:measured.filter(row=>row.provisional)};
+}
+function notes(total,end) {
+  const pieces=[];
+  if(total.missing.length) pieces.push('Sin registro: '+total.missing.map(row=>row.label).join(', ')+'.');
+  if(total.provisional.length) pieces.push('Provisional: '+total.provisional.map(row=>row.label+' hasta las '+clock.format(row.time*1000)).join(', ')+'.');
+  return pieces.join(' ');
+}
+function showStationResult() {
+  const total=rainTotal(daily(...selection));
+  const result=$('station-result');
+  const label=document.createElement('span'); label.textContent=rangeText(...selection);
+  const number=document.createElement('strong'); number.className='measure';
+  number.textContent=total.value===null ? 'Sin datos' : fmt.format(total.value)+' L/m²';
+  const detail=document.createElement('span'); detail.className='detail';
+  detail.textContent=(total.missing.length && total.value!==null ? 'Total parcial. ' : '')+notes(total,selection[1]);
+  result.replaceChildren(label,number,detail);
+  $('rain-link').href='#historico/lluvia/'+selection.join('/');
+  for(const button of $('presets').querySelectorAll('button')){
+    const chosen=preset(button.dataset.days);
+    button.setAttribute('aria-pressed',String(chosen[0]===selection[0]&&chosen[1]===selection[1]));
+  }
+}
+function preset(days) { return [days==='month'?today.slice(0,7)+'-01':iso(Date.parse(today)-(Number(days)-1)*day),today]; }
+$('presets').addEventListener('click', event => {
+  const button=event.target.closest('button');
+  if(!button||!today)return;
+  selection=preset(button.dataset.days); fields(stationForm,selection); $('station-error').hidden=true; showStationResult();
+});
+stationForm.addEventListener('submit',event=>{
+  event.preventDefault(); const dates=readDates(stationForm,$('station-error')); if(!dates)return;
+  selection=dates; showStationResult();
+});
+historyForm.addEventListener('submit',event=>{
+  event.preventDefault(); const dates=readDates(historyForm,$('history-error'));
+  if(dates) location.hash='historico/lluvia/'+dates.join('/');
+});
+$('temperature-tab').onclick=()=>{location.hash='historico/temperatura';};
+$('rain-tab').onclick=()=>{location.hash='historico/lluvia/'+historySelection.join('/');};
+for(const button of $('temperature-controls').querySelectorAll('button'))button.onclick=()=>{hours=Number(button.dataset.hours);draw();};
+function temperature(periodHours=hours) { return (series[periodHours] ?? []).map(point=>({t:point.t,label:timeFmt.format(point.t*1000),value:point.v})); }
+function draw() {
+  if($('history').hidden||!today)return;
+  const wet=mode==='rain', rows=wet?daily(...historySelection):temperature();
+  const total=wet?rainTotal(rows):null, unit=wet?'L/m²':'°C';
+  const summary=wet ? rangeText(...historySelection)+' · '+(total.value===null?'Sin datos':(total.missing.length?'Total parcial: ':total.provisional.length?'Total provisional: ':'Total: ')+fmt.format(total.value)+' L/m²')+'. '+notes(total,historySelection[1]) : 'Últimas '+(hours===24?'24 horas':'168 horas (7 días)')+' · Temperatura exterior'+(rows.length?'':' · Sin datos');
+  $('chart-summary').textContent=summary;
+  $('value-heading').textContent=wet?'Lluvia (L/m²)':'Temperatura (°C)';
+  $('chart-data').replaceChildren(...rows.map(row=>{
+    const tr=document.createElement('tr');
+    for(const text of [row.label,row.value===null?'Sin datos':fmt.format(row.value)+(row.provisional?' (provisional)':'')]){const td=document.createElement('td');td.textContent=text;tr.append(td);}
+    return tr;
+  }));
+  for(const button of $('temperature-controls').querySelectorAll('button'))button.setAttribute('aria-pressed',String(Number(button.dataset.hours)===hours));
+  const canvas=$('chart'), w=canvas.clientWidth, h=265, dpr=window.devicePixelRatio||1;
+  canvas.width=w*dpr;canvas.height=h*dpr;canvas.setAttribute('aria-label',summary);
+  const ctx=canvas.getContext('2d');ctx.scale(dpr,dpr); const theme=getComputedStyle(document.documentElement);
+  const values=rows.filter(r=>r.value!==null).map(r=>r.value), lo=wet?0:Math.floor(Math.min(...values,0)), hi=Math.max(lo+1,Math.ceil(Math.max(...values,0)));
+  const left=34,right=w-12,top=15,base=225,width=right-left;
+  const y=value=>base-(value-lo)/(hi-lo)*(base-top);
+  const rowPosition=(i,points)=>points[0].t===points.at(-1).t?i/Math.max(1,points.length-1):(points[i].t-points[0].t)/(points.at(-1).t-points[0].t);
+  const x=i=>wet?left+(i+.5)*width/rows.length:left+(rows.length===1?.5:(rowPosition(i,rows)))*width;
+  ctx.font='12px system-ui';ctx.fillStyle=theme.getPropertyValue('--muted').trim();ctx.strokeStyle=theme.getPropertyValue('--grid').trim();
+  for(let i=0;i<=4;i++){const value=lo+(hi-lo)*i/4;ctx.fillText(fmt.format(value),0,y(value)+4);ctx.beginPath();ctx.moveTo(left,y(value));ctx.lineTo(right,y(value));ctx.stroke();}
+  if(wet){
+    const bar=Math.min(46,width/rows.length*.65);
+    rows.forEach((row,i)=>{
+      ctx.fillStyle=row.value===null?'#6c757d':'#198754';
+      if(row.value===null){ctx.textAlign='center';ctx.fillText('×',x(i),base-4);ctx.textAlign='left';}
+      else ctx.fillRect(x(i)-bar/2,Math.min(base-2,y(row.value)),bar,Math.max(2,base-y(row.value)));
+    });
+  }else{
+    ctx.strokeStyle=theme.getPropertyValue('--green').trim();ctx.lineWidth=2.5;ctx.beginPath();
+    rows.forEach((row,i)=>{if(row.value===null)return;if(!i||rows[i-1].value===null||row.t-rows[i-1].t>(hours===24?300:1800))ctx.moveTo(x(i),y(row.value));else ctx.lineTo(x(i),y(row.value));});ctx.stroke(); if(rows.length===1){ctx.fillStyle=theme.getPropertyValue('--green').trim();ctx.fillRect(x(0)-2,y(rows[0].value)-2,4,4);}
+  }
+  ctx.fillStyle=theme.getPropertyValue('--muted').trim();
+  const marks=rows.length===0?[]:wet&&rows.length<=4?rows.map((_,i)=>i):[0,Math.floor((rows.length-1)/2),rows.length-1];
+  for(const i of new Set(marks)){const label=rows[i].label;ctx.fillText(label,Math.max(left,Math.min(right-ctx.measureText(label).width,x(i)-ctx.measureText(label).width/2)),248);}
+}
+function route(){
+  const [page,kind,a,b]=location.hash.slice(1).split('/');
+  const historical=page==='historico';
+  $('station').hidden=historical;$('history').hidden=!historical;
+  $('station-link').toggleAttribute('aria-current',!historical);$('history-link').toggleAttribute('aria-current',historical);
+  (historical?$('history-link'):$('station-link')).setAttribute('aria-current','page');
+  if(!historical||!today)return;
+  mode=kind==='lluvia'?'rain':'temperature';
+  if(mode==='rain'&&/^\d{4}-\d{2}-\d{2}$/.test(a)&&/^\d{4}-\d{2}-\d{2}$/.test(b)&&a>=first&&b<=today&&a<=b) historySelection=[a,b];
+  fields(historyForm,historySelection);$('history-error').hidden=true;
+  $('history-form').hidden=mode!=='rain';$('temperature-controls').hidden=mode==='rain';
+  $('rain-tab').setAttribute('aria-pressed',String(mode==='rain'));$('temperature-tab').setAttribute('aria-pressed',String(mode==='temperature'));
+  draw();
+}
+function applyTheme(theme) {
+  document.documentElement.dataset.theme=theme;
+  $('theme-button').textContent=theme==='dark'?'Modo claro':'Modo oscuro';
+  draw();
+}
+let savedTheme;
+try { savedTheme=localStorage.getItem('marcilla-theme'); } catch {}
+applyTheme(savedTheme==='dark'?'dark':'light');
+$('theme-button').onclick=()=>{
+  const next=document.documentElement.dataset.theme==='dark'?'light':'dark';
+  applyTheme(next);
+  try { localStorage.setItem('marcilla-theme',next); } catch {}
+};
+
+const rainLevels = [
+  { max:0, label:'No cae gota', example:0 },
+  { max:2, label:'Caen cuatro gotas', example:0.8 },
+  { max:15, label:'Llueve con ganas', example:8 },
+  { max:30, label:'Cae un buen chaparrón', example:22 },
+  { max:60, label:'Llueve a cántaros', example:45 },
+  { max:Infinity, label:'¡Cae la del pulpo!', example:72 }
+];
+const windLevels = [
+  { below:1, label:'No se mueve una hoja' },
+  { below:12, label:'Un poco de aire' },
+  { below:20, label:'Corre el aire' },
+  { below:39, label:'Sopla bien' },
+  { below:62, label:'Menudo viento' },
+  { below:89, label:'Agárrate que te lleva' },
+  { below:Infinity, label:'Mejor ni salgas' }
+];
+function showRainRate(rate) {
+  const index=Number.isFinite(rate)&&rate>=0?rainLevels.findIndex(level=>rate<=level.max):-1;
+  $('rain-rate').textContent=index<0?'—':fmt.format(rate);
+  $('rain-phrase').textContent=rainLevels[index]?.label ?? 'Sin datos';
+  $('rain-icon').style.setProperty('--drop-length', (4+index*2)+'px');
+  $('rain-drops').replaceChildren(...Array.from({length:index<=0?0:index+1},()=>document.createElement('i')));
+}
+
+const clock=new Intl.DateTimeFormat('es-ES',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Madrid'});
+const shown=(value,unit='')=>Number.isFinite(value)?fmt.format(value)+unit:'—';
+const directions=['norte','nordeste','este','sudeste','sur','sudoeste','oeste','noroeste'];
+let refreshing=false;
+
+function updateReadings(data) {
+  const reading=data.current;
+  $('reading-time').textContent=Number.isFinite(reading.time)&&reading.time>0
+    ? 'Temperatura exterior · '+timeFmt.format(reading.time*1000)+' (hora peninsular)'
+    : 'Sin lectura reciente de temperatura';
+  $('live-temp').textContent=shown(reading.temperature);
+  $('live-humidity').textContent=shown(reading.humidity,' %');
+  $('wind-speed').textContent=shown(reading.wind);
+  $('wind-phrase').textContent=Number.isFinite(reading.wind)?(windLevels.find(level=>reading.wind<level.below)?.label ?? ''):'Sin datos';
+  const hasDirection=Number.isFinite(reading.direction);
+  const direction=hasDirection?directions[Math.round(reading.direction/45)%8]:null;
+  $('wind-needle').hidden=!direction||!Number.isFinite(reading.wind)||reading.wind<1;
+  if(direction) $('wind-needle').style.rotate=reading.direction+'deg';
+  $('wind-detail').textContent=[direction&&reading.wind>=1?'Del '+direction:'',Number.isFinite(reading.gust)?'Racha de '+shown(reading.gust,' km/h'):''].filter(Boolean).join(' · ');
+  showRainRate(reading.rainRate);
+  $('rain-24').textContent=shown(reading.rain24,' L/m²')+' · 24 h';
+  const points=temperature(24).map(row=>row.value);
+  $('temp-max').textContent=points.length?shown(Math.max(...points),' °C'):'—';
+  $('temp-min').textContent=points.length?shown(Math.min(...points),' °C'):'—';
+  for(const [id,days] of [['rain-7',7],['rain-30',30]]){
+    const total=rainTotal(daily(...preset(days)));
+    const note=total.value===null?'':total.missing.length?' (parcial)':total.provisional.length?' (prov.)':'';
+    $(id).textContent=shown(total.value,' L/m²')+' · '+days+' días'+note;
+  }
+}
+
+async function refresh(){
+  if(refreshing)return;
+  refreshing=true;
+  try {
+    if(!ecowittConfigured()){
+      document.getElementById('live-status').textContent='Estación pendiente de configurar en ecowitt.mjs.';
+      return;
+    }
+    const data=await getWeather();
+    const previous=today;
+    today=data.today; first=data.first; rain=data.rain; series=data.temperature;
+    for(const form of [stationForm,historyForm])for(const input of form.querySelectorAll('input')){
+      input.min=first;input.max=today;
+    }
+    if(!previous){
+      selection=preset(7); historySelection=[...selection]; fields(stationForm,selection); route();
+    }
+    updateReadings(data);
+    showStationResult(); draw();
+    $('live-status').textContent=data.warnings.length
+      ? 'Actualización parcial. '+data.warnings.join(' ')+' Puede haber datos anteriores o campos sin datos.'
+      : 'Datos de Ecowitt · Marcilla de Campos. Actualización automática cada minuto.';
+  } catch {
+    $('live-status').textContent='No se pudo actualizar la estación. Se reintentará en un minuto.';
+  } finally {refreshing=false;}
+}
+window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0);});
+window.addEventListener('resize',draw);
+route();
+refresh();
+setInterval(refresh,60000);
+
+if(window.parent!==window){
+  const reportHeight=()=>window.parent.postMessage(
+    { type:'marcilla-weather-height', height:Math.ceil(document.body.getBoundingClientRect().height) },
+    window.location.origin
+  );
+  new ResizeObserver(reportHeight).observe(document.body);
+  window.addEventListener('load',reportHeight);
+  reportHeight();
+}
+</script>
+</body></html>
+
+
+

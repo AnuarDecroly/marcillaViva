@@ -24,5 +24,6 @@ export const routes: Routes = [
     { path: 'politica-privacidad', component: PoliticaPrivacidad },
     { path: 'relato/:id', component: ContenedorComponent },
     { path: 'noticia/:id', component: NoticiaComponent },
+    { path: 'estacion', loadComponent: () => import('./pages/estacion/estacion').then(m => m.EstacionComponent) },
     { path: '**', redirectTo: 'Error404' }
 ];
