@@ -25,13 +25,31 @@ function isChristmasThemeActive(): boolean {
 
     :host(.christmas-theme) .navbar-brand {
       position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .christmas-greeting {
+      max-width: 12rem;
+      color: #ffe4a3;
+      font-family: Georgia, serif;
+      font-size: clamp(.85rem, 1.4vw, 1.15rem);
+      line-height: 1.15;
+      white-space: normal;
+    }
+
+    .christmas-greeting strong {
+      display: block;
+      font-size: 1.15em;
     }
 
     :host(.christmas-theme) .navbar-brand::after {
       content: '';
       position: absolute;
       top: 50%;
-      left: 50%;
+      left: 25px;
       transform: translate(-50%, -50%);
       width: 56px;
       height: 56px;
