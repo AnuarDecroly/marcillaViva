@@ -2,6 +2,9 @@
   <div class="container-fluid">
     <a class="navbar-brand" [routerLink]="['/']">
       <img src="../../../assets/Logo.png" alt="Marcilla Viva" class="rounded-pill img-fluid" width="50px" />
+      @if (christmasTheme()) {
+        <span class="christmas-greeting">Marcilla Viva te desea <strong>Feliz Navidad</strong></span>
+      }
     </a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
       aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
