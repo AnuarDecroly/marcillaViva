@@ -2,14 +2,6 @@ import { Noticia } from "../app/interfaces/noticia.interface";
 
 export const NOTICIAS: Noticia[] = [
     {
-        "id": 1,
-        "titulo": "Nueva actividad cultural en Marcilla",
-        "fecha": "2025-01-15",
-        "descripcion": "La asociación organiza una jornada cultural abierta a todos los vecinos.",
-        "contenido": "La asociación organiza una jornada cultural abierta a todos los vecinos, con el propósito de generar un espacio de encuentro, participación e intercambio entre los distintos sectores de la comunidad. Esta iniciativa busca fortalecer los lazos sociales, promover la integración y valorar la diversidad cultural presente en el barrio.Durante la jornada se desarrollarán múltiples actividades pensadas para personas de todas las edades, incluyendo talleres artísticos, presentaciones musicales, muestras culturales, juegos recreativos y espacios de expresión comunitaria. Además, se contará con la participación de artistas locales y grupos culturales que compartirán su trabajo con el público, fomentando el reconocimiento del talento del entorno.El evento también pretende incentivar la participación activa de los vecinos, invitándolos no solo a asistir, sino también a formar parte de las propuestas, aportando ideas, experiencias y saberes que enriquecen la vida comunitaria. De este modo, la jornada se convierte en una oportunidad para dialogar, aprender y construir vínculos en un clima de respeto, inclusión y celebración colectiva. Desde la asociación se invita a toda la comunidad a sumarse a esta jornada cultural, pensada como un espacio abierto, gratuito y participativo, donde el arte, la cultura y la convivencia se combinan para fortalecer el sentido de pertenencia y el compromiso con el desarrollo del barrio.",
-        "imagen": "assets/IMG_4111.JPG"
-    },
-    {
         "id": 2,
         "titulo": "Mejoras en el entorno urbano",
         "fecha": "2025-02-02",
