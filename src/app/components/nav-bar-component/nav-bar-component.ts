@@ -23,10 +23,23 @@ function isChristmasThemeActive(): boolean {
       border-bottom: 2px solid #d5b66d;
     }
 
-    :host(.christmas-theme) .navbar-brand img {
-      outline: 1px solid #e6ca82;
-      outline-offset: 3px;
+    :host(.christmas-theme) .navbar-brand {
+      position: relative;
+    }
+
+    :host(.christmas-theme) .navbar-brand::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      /* El círculo verde queda a la izquierda del centro del PNG. */
+      left: calc(50% - 1.5px);
+      transform: translate(-50%, -50%);
+      width: 56px;
+      height: 56px;
+      border: 1px solid #e6ca82;
+      border-radius: 50%;
       box-shadow: 0 0 12px #f4cc754d;
+      pointer-events: none;
     }
 
     :host(.christmas-theme) .nav-link.active {
