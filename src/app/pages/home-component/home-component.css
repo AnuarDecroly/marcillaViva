@@ -1,0 +1,28 @@
+.hero .concurso {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 64px;
+  min-width: min(240px, 100%);
+  padding: .65rem 2rem;
+  border: 3px solid #ffe6aa;
+  border-radius: 999px;
+  background: #07483d;
+  color: #ffdf91;
+  font: 800 clamp(1.5rem, 5vw, 2rem)/1.2 system-ui, sans-serif;
+  letter-spacing: .04em;
+  text-decoration: none;
+  box-shadow: 0 4px 12px #001c1a66;
+}
+
+.hero .concurso:hover,
+.hero .concurso:focus-visible {
+  background: #ffdf91;
+  color: #053b32;
+  border-color: #053b32;
+}
+
+.hero .concurso:focus-visible {
+  outline: 4px solid white;
+  outline-offset: 3px;
+}
