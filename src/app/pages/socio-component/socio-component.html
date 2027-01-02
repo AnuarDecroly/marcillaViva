@@ -53,11 +53,11 @@
           <div class="mb-4">
             <label class="form-label">Nombre *</label>
             <input id="nombre" type="text" class="form-control" placeholder="Escribe tu nombre"
-              formControlName="nombre">
+              required formControlName="nombre">
           </div>
 
           <div class="mb-4">
-            <label class="form-label">Apellidos *</label>
+            <label class="form-label">Apellidos (opcional)</label>
             <input id="apellidos" type="text" class="form-control" placeholder="Escribe tus apellidos"
               formControlName="apellidos">
           </div>
@@ -68,7 +68,7 @@
           </div> -->
 
           <div class="mb-4">
-            <label class="form-label">Domicilio *</label>
+            <label class="form-label">Domicilio (opcional)</label>
             <input id="domicilio" type="text" class="form-control" placeholder="Dirección completa"
               formControlName="domicilio">
           </div>
@@ -76,13 +76,13 @@
           <div class="mb-4">
             <label class="form-label">Correo electrónico *</label>
             <input id="email" type="email" class="form-control" placeholder="correo@ejemplo.com"
-              formControlName="email">
+              required formControlName="email">
           </div>
 
           <div class="mb-4">
             <label class="form-label">Teléfono *</label>
             <input id="telefono" type="tel" class="form-control" placeholder="Tu número de teléfono"
-              formControlName="telefono">
+              required formControlName="telefono">
           </div>
 
           <!-- <div class="mb-4">
@@ -100,7 +100,7 @@
           </div>
 
           <div class="text-center mt-4">
-            <button id="enviarBtn" type="submit" class="btn btn-success px-4 w-100">
+            <button [disabled]="socioForm.invalid" id="enviarBtn" type="submit" class="btn btn-success px-4 w-100">
               Enviar formulario
             </button>
           </div>
