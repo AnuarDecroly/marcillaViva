@@ -3,9 +3,12 @@
   <h1 class="mb-3">{{ noticia.titulo }}</h1>
   <p class="text-muted">{{ noticia.fecha | date:'longDate' }}</p>
 
-  <img [src]="noticia.imagen" class="img-fluid rounded mb-5" alt="Imagen noticia">
+  <img [src]="noticia.imagen" class="img-fluid rounded mb-5" [alt]="noticia.alt || noticia.titulo">
 
-  <p class="lead">{{ noticia.contenido }}</p>
+  <p class="lead" *ngFor="let parrafo of noticia.contenido.split('\n\n')">{{ parrafo }}</p>
+
+  <p *ngIf="noticia.visita"><a class="btn btn-success" [href]="noticia.visita">Reservar visita en Museos Vivos</a></p>
+  <p *ngIf="noticia.fuente">Fuente: <a [href]="noticia.fuente">Reportaje de Jesús García-Prieto (ICAL) en Palencia en la Red</a>.</p>
 
   <a routerLink="/blog" class="btn btn-outline-success mt-4">
     ← Volver a noticias

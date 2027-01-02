@@ -37,6 +37,18 @@ export const NOTICIAS: Noticia[] = [
     },
   
     {
+        "id": 8,
+        "titulo": "La Bodega Museo de Marcilla de Campos se suma a Museos Vivos",
+        "fecha": "2026-09-19",
+        "descripcion": "Cinco años después de abrir sus puertas, nuestra bodega estrena una forma de visitarla por libre. Entre aperos y juegos, también guardamos cerca de 300 palabras del pueblo.",
+        "contenido": "¿Cómo llamaban tus abuelos a las herramientas que usaban en la viña? En la Bodega Museo de Marcilla de Campos hemos reunido cerca de 300 palabras que apenas se oyen ya. Si en tu casa conocías un apero por otro nombre, nos gustará escucharlo.\n\nDesde ahora puedes recorrer la bodega a tu ritmo. Al incorporarnos a Museos Vivos, basta con reservar en la web de la red y seguir las instrucciones de acceso que recibirás con tu código. Así, las familias y los pequeños grupos pueden organizar la visita sin tener que coincidir con alguien de la asociación.\n\nEn el siglo XVIII, el Catastro de Ensenada registraba más de cien bodegas en Marcilla. Con la marcha de muchos vecinos, cada vez quedaron menos manos para mantener las galerías excavadas en tierra. Durante el confinamiento, Fernando Estébanez y un amigo empezaron a recuperar una de ellas. El 7 de agosto de 2021 abrimos allí el museo.\n\nDentro te proponemos reconocer aromas de la tierra y descubrir cómo se hacía el vino con los utensilios que conservamos. También puedes probar tu puntería con juegos como la chana o la tanguilla. Si te animas con el cuestionario de los códigos QR, busca las pistas entre las piezas del museo.\n\nAl salir, acércate al antiguo corral y descubre las esculturas de hierro y los dos relojes de sol. Desde la Atalaya de Campos, construida con materiales reutilizados, podrás reconocer en el paisaje los cultivos de los que hablan los aperos que acabas de ver.\n\nEn un reportaje de Jesús García-Prieto para ICAL, Fernando cuenta por qué seguimos recuperando estos espacios. Queremos que los más jóvenes conozcan cómo vivían sus familias y que quienes nos visitan encuentren motivos para pasar el día en Marcilla. Ojalá esas visitas también abran oportunidades de trabajo en el pueblo.",
+        "imagen": "assets/IMG_1375.JPG",
+        "alt": "Galería de la bodega y herramientas tradicionales expuestas en el museo",
+        "fuente": "https://www.palenciaenlared.es/una-bodega-para-que-un-pequeno-pueblo-de-palencia-no-olvide-sus-origenes/",
+        "visita": "https://museosvivos.com/museo/bodega-museo-de-marcilla-de-campos/"
+    },
+
+    {
         "id": 7,
         "titulo": "¡Marcilla Viva galardonada en CONAMA 2026!",
         "fecha": "2026-12-01",

@@ -19,7 +19,6 @@ export class BlogComponent implements OnInit {
 
     ngOnInit(): void {
         //Las insertamos en orden inverso para que aparezcan las mas modernas primero
-        this.noticias = NOTICIAS;
-        this.noticias = this.noticias.reverse();
+        this.noticias = [...NOTICIAS].reverse();
     }
 }

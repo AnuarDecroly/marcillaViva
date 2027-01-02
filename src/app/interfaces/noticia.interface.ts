@@ -5,4 +5,7 @@ export interface Noticia {
     descripcion: string;
     contenido: string;
     imagen: string;
+    alt?: string;
+    fuente?: string;
+    visita?: string;
 }
