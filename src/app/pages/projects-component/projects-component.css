@@ -76,4 +76,4 @@
 }
 .miniatura:hover span, .miniatura:focus-visible span { background: #d00; }
 .miniatura:focus-visible { outline: 3px solid #146c43; outline-offset: 2px; }
-.carousel-control-prev, .carousel-control-next { bottom: auto; height: 3rem; top: calc(50% - 3.5rem); }
+.carousel-control-prev, .carousel-control-next { bottom: auto; height: 3rem; top: calc(50% - 1.5rem); }
