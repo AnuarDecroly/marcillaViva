@@ -5,5 +5,6 @@ export interface Proyecto {
     contenido: string;
     videos: string[];
     imagen?: string;
+    reserva?: string;
 
 }

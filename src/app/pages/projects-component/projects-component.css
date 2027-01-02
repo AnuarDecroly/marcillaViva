@@ -35,3 +35,15 @@
     height: 35px;
   }
 }
+
+.reserva {
+  display: inline-block;
+  background: #ffdc8c;
+  color: #0a3026;
+  padding: .8rem 1.4rem;
+  border-radius: .45rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.reserva:hover { background: #ffcc59; }
+.reserva:focus-visible { outline: 3px solid #0a3026; outline-offset: 3px; }

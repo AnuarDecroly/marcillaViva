@@ -108,6 +108,9 @@
 
             <!-- DESCRIPCIÓN -->
             <p>{{ proyecto.contenido }}</p>
+            @if (proyecto.reserva) {
+              <a class="reserva mb-3" [href]="proyecto.reserva">Reservar visita <span class="bi bi-arrow-up-right ms-2" aria-hidden="true"></span></a>
+            }
 
             <!-- SI HAY VIDEOS -->
 

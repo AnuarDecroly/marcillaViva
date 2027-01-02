@@ -22,6 +22,7 @@ export const PROYECTOS: Proyecto[] = [
     },
     {
         "titulo": "Bodega museo",
+        "reserva": "https://museosvivos.com/museo/bodega-museo-de-marcilla-de-campos/",
         "contenido": "Restauración de una vieja bodega en ruinas convertida en museo etnográfico con objetos relacionados con la labranza y la elaboración tradicional del vino. Incluye una recopilación de unas 300 palabras en desuso relacionadas con los objetos expuestos.",
         "videos": [
             "https://youtu.be/2JTlW8PuXhw"
