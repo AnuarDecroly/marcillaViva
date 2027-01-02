@@ -26,3 +26,59 @@
   outline: 4px solid white;
   outline-offset: 3px;
 }
+
+.museo {
+  position: relative;
+  isolation: isolate;
+  background: #102c25;
+  color: #fffaf0;
+  padding: clamp(2rem,4vw,4rem) 0;
+}
+.museo img, .museo::before {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  z-index: -1;
+}
+.museo img { object-fit: cover; object-position: center 52%; z-index: -2; }
+.museo::before {
+  content: "";
+  background: linear-gradient(90deg,#08251ff7 0%,#08251fd9 34%,#08251f26 78%);
+}
+.red {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  color: #ffdf97;
+  text-transform: uppercase;
+  letter-spacing: .19em;
+  font-weight: 700;
+  font-size: .88rem;
+  margin-bottom: .75rem;
+}
+.red::before { content: ""; width: 2.5rem; border-top: 2px solid; }
+.museo h2 { font: 600 clamp(2.6rem,5vw,5rem)/1 Georgia,serif; letter-spacing: -.035em; color: inherit; }
+.museo h2 span { display: block; font-size: .65em; font-weight: 400; line-height: 1.2; }
+.visita { max-width: 39ch; font-size: 1.125rem; margin: 1rem 0 1.4rem; }
+.acciones { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1.5rem; }
+.acciones a { font-weight: 700; padding-block: .8rem; }
+.reserva { background: #ffdc8c; color: #0a3026; padding-inline: 1.4rem; border-radius: .45rem; text-decoration: none; }
+.reserva span { margin-left: .55rem; }
+.reserva:hover { background: white; }
+.historia { color: white; text-underline-offset: .3em; }
+.historia:hover { color: #ffdc8c; }
+.acciones a:focus-visible { outline: 3px solid white; outline-offset: 4px; }
+@media (max-width: 767px) {
+  .museo { padding: 1.6rem .5rem 2rem; }
+  .museo::before { background: linear-gradient(95deg,#071d19ee,#071d1990); }
+  .visita { font-size: 1rem; margin: .8rem 0; }
+  .acciones { column-gap: 1rem; font-size: .92rem; }
+  .reserva { padding-inline: .85rem; }
+}
+@media (max-width: 360px) {
+  .museo { padding: 1rem 0; }
+  .museo h2 { font-size: 2.2rem; }
+  .acciones { column-gap: .75rem; font-size: .85rem; }
+  .reserva { padding-inline: .65rem; }
+}
