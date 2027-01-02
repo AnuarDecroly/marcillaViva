@@ -13,7 +13,8 @@ import { PROYECTOS } from '../../../assets/proyectos.db';
     styleUrl: './projects-component.css',
 })
 export class ProjectsComponent implements OnInit {
-    videos = false;
+    activo = '';
+    reproductor?: SafeResourceUrl;
 
     proyectos: Proyecto[] = [];
 
@@ -26,24 +27,18 @@ export class ProjectsComponent implements OnInit {
         this.proyectos = PROYECTOS;
     }
 
-    getYoutubeEmbedUrl(url: string): string {
-        if (!url) return '';
-
-        if (url.includes('youtu.be')) {
-            return `https://www.youtube.com/embed/${url.split('youtu.be/')[1].split('?')[0]}`;
-        }
-
-        if (url.includes('shorts')) {
-            return `https://www.youtube.com/embed/${url.split('shorts/')[1].split('?')[0]}`;
-        }
-
-        return url;
+    miniatura(video: string): string {
+        const id = video === 'canal' ? 'bA4O4bJejY8' : video.split('/').pop()?.split('?')[0];
+        return 'assets/miniaturas/' + id + '.jpg';
     }
 
-    getSafeUrl(url: string): SafeResourceUrl {
-        return this.sanitizer.bypassSecurityTrustResourceUrl(
-            this.getYoutubeEmbedUrl(url)
+    reproducir(video: string) {
+        const id = video.split('/').pop()?.split('?')[0];
+        if (!id || !/^[a-zA-Z0-9_-]{11}$/.test(id) && video !== 'canal') return;
+        const ruta = video === 'canal' ? 'videoseries?list=UULJW3dpkh6TgckSOhCTyQUg&' : id + '?';
+        this.reproductor = this.sanitizer.bypassSecurityTrustResourceUrl(
+            'https://www.youtube-nocookie.com/embed/' + ruta + 'autoplay=1'
         );
+        this.activo = video;
     }
-
 }

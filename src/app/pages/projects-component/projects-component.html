@@ -1,4 +1,21 @@
 <body>
+  <ng-template #visor let-video let-titulo="titulo">
+    @if (activo === video) {
+      <div class="ratio ratio-16x9">
+        <iframe [src]="reproductor" [title]="titulo" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <button type="button" class="btn btn-link text-success" (click)="activo = ''">Cerrar vídeo y retirar permiso</button>
+    } @else {
+      <button type="button" class="miniatura" (click)="reproducir(video)"
+        [attr.aria-label]="'Reproducir en YouTube: ' + titulo + '. Al pulsar, aceptas la conexión con YouTube.'">
+        <img [src]="miniatura(video)" loading="lazy" alt="">
+        <span aria-hidden="true"></span>
+      </button>
+      <p class="small text-muted mt-2 mb-0">Al reproducir, aceptas que YouTube reciba tu IP y pueda usar cookies.
+        <a href="/politica-privacidad#cookies" target="_blank" rel="noopener">Privacidad</a>
+      </p>
+    }
+  </ng-template>
   <!-- HERO / ENCABEZADO -->
   <header class="hero text-dark p-6 mb-4 text-center text-dark-emphasis">
     <div class="container">
@@ -121,47 +138,21 @@
               <!-- SOLO 1 VIDEO -->
               <div *ngIf="proyecto.videos.length === 1">
 
-                <div class="text-center p-2 mb-2">
-          @if (!videos) {
-            <p class="small">Al cargar los vídeos de esta página, YouTube recibirá tu IP y podrá usar cookies para reproducir contenido, medir el uso y personalizar servicios. <a href="/politica-privacidad#cookies" target="_blank" rel="noopener">Más información</a></p>
-            <button type="button" class="btn btn-outline-success" (click)="videos = true">Aceptar y cargar los vídeos de esta página</button>
-          } @else {
-            <button type="button" class="btn btn-outline-secondary mb-2" (click)="videos = false">Retirar permiso y ocultar los vídeos de esta página</button>
-          }
-        </div>
-        @if (videos) {
-          <div class="ratio ratio-16x9">
-                  <iframe [src]="getSafeUrl(proyecto.videos[0])" allowfullscreen>
-                  </iframe>
-                </div>
-        }
+                <ng-container *ngTemplateOutlet="visor; context: { $implicit: proyecto.videos[0], titulo: proyecto.titulo }"></ng-container>
 
               </div>
 
               <!-- VARIOS VIDEOS (CARRUSEL) -->
               <div *ngIf="proyecto.videos.length > 1">
 
-                <div [id]="'carousel-' + proyecto.titulo.replaceAll(' ', '-')" class="carousel slide">
+                <div [id]="'carousel-' + proyecto.titulo.replaceAll(' ', '-')" class="carousel slide" (slide.bs.carousel)="activo = '' ">
 
                   <div class="carousel-inner">
 
                     <div *ngFor="let video of proyecto.videos; let i = index" class="carousel-item"
                       [class.active]="i === 0">
 
-                      <div class="text-center p-2 mb-2">
-          @if (!videos) {
-            <p class="small">Al cargar los vídeos de esta página, YouTube recibirá tu IP y podrá usar cookies para reproducir contenido, medir el uso y personalizar servicios. <a href="/politica-privacidad#cookies" target="_blank" rel="noopener">Más información</a></p>
-            <button type="button" class="btn btn-outline-success" (click)="videos = true">Aceptar y cargar los vídeos de esta página</button>
-          } @else {
-            <button type="button" class="btn btn-outline-secondary mb-2" (click)="videos = false">Retirar permiso y ocultar los vídeos de esta página</button>
-          }
-        </div>
-        @if (videos) {
-          <div class="ratio ratio-16x9">
-                        <iframe [src]="getSafeUrl(video)" allowfullscreen>
-                        </iframe>
-                      </div>
-        }
+                      <ng-container *ngTemplateOutlet="visor; context: { $implicit: video, titulo: proyecto.titulo + ' · ' + (i + 1) }"></ng-container>
 
                     </div>
 
@@ -215,23 +206,9 @@
 
   <!-- GALERÍA DE VIDEOS -->
   <section class="text-center my-5 container">
-    <h2 class="text-secondary mb-4">Lista de reprodución de nuestro canal</h2>
+    <h2 class="text-secondary mb-4">Lista de reproducción de nuestro canal</h2>
 
-    <div class="text-center p-2 mb-2">
-          @if (!videos) {
-            <p class="small">Al cargar los vídeos de esta página, YouTube recibirá tu IP y podrá usar cookies para reproducir contenido, medir el uso y personalizar servicios. <a href="/politica-privacidad#cookies" target="_blank" rel="noopener">Más información</a></p>
-            <button type="button" class="btn btn-outline-success" (click)="videos = true">Aceptar y cargar los vídeos de esta página</button>
-          } @else {
-            <button type="button" class="btn btn-outline-secondary mb-2" (click)="videos = false">Retirar permiso y ocultar los vídeos de esta página</button>
-          }
-        </div>
-        @if (videos) {
-          <div class="ratio ratio-16x9">
-      <iframe src="https://www.youtube.com/embed/videoseries?list=UULJW3dpkh6TgckSOhCTyQUg"
-        title="Videos de Visita Marcilla" allowfullscreen>
-      </iframe>
-    </div>
-        }
+    <ng-container *ngTemplateOutlet="visor; context: { $implicit: 'canal', titulo: 'Lista de Visita Marcilla' }"></ng-container>
   </section>
 
 
