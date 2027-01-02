@@ -1,9 +1,7 @@
- body { font-family: sans-serif; line-height: 1.6; color: #333; max-width: 800px; margin: 20px auto; padding: 0 20px; }
-        h1 { color: #2c3e50; border-bottom: 2px solid #eee; padding-bottom: 10px; }
-        h2 { color: #2980b9; margin-top: 30px; }
-        h3 { color: #34495e; }
-        ul { margin-bottom: 20px; }
-        li { margin-bottom: 8px; }
-        .highlight { font-weight: bold; }
-        hr { border: 0; border-top: 1px solid #eee; margin: 40px 0; }
-        section { margin-bottom: 20px; }
+:host { display: block; color: #23332d; }
+article { max-width: 48rem; margin: auto; padding: 3rem 1.25rem 5rem; line-height: 1.65; overflow-wrap: anywhere; }
+h1, h2 { color: #174e38; font-weight: 700; }
+h2 { font-size: 1.35rem; margin: 2rem 0 .75rem; }
+a { color: #126044; text-underline-offset: .15em; }
+section { scroll-margin-top: 7rem; }
+address { padding: 1rem; background: #edf6ef; border-left: 4px solid #287449; }

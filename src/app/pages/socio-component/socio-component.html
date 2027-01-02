@@ -31,8 +31,7 @@
             </p>
 
             <p class="texto-intermedio">
-              Si te interesa hacerte socio, déjanos tus datos. <strong>Solo los usaremos para contactar contigo
-              y explicarte cómo hacerte socio.</strong> No los utilizaremos para nada más.
+              Si te interesa hacerte socio, déjanos tus datos. Los usaremos para contactar contigo y explicarte cómo hacerte socio. <strong>Si te asocias, conservaremos tu correo de solicitud como ficha de socio.</strong>
             </p>
           </div>
         </div>
@@ -79,10 +78,14 @@
             </select>
           </div> -->
 
+          <p class="small text-break">
+            Asociación Marcilla Viva usará tus datos con tu consentimiento para explicarte el alta.
+            Si te asocias, conservará tu solicitud para gestionar tu relación con la asociación.
+            Puedes ejercer tus derechos, incluido el acceso, la rectificación y la supresión, en marcilladecamposviva&#64;gmail.com. Consulta la <a href="/politica-privacidad" target="_blank" rel="noopener">Política de privacidad</a>.
+          </p>
           <div class="form-check mb-4">
-            <input id="aceptaPoliticas" class="form-check-input" type="checkbox" formControlName="aceptaPoliticas">
-            <a class="nav-link" [routerLink]="['/politica-privacidad']" routerLinkActive="active">Política de Privacidad
-              *</a>
+            <input id="aceptaPoliticas" class="form-check-input" type="checkbox" formControlName="aceptaPoliticas" required>
+            <label for="aceptaPoliticas" class="form-check-label">He leído la política de privacidad y consiento que me contacten para explicarme el alta. *</label>
           </div>
 
           <div class="text-center mt-4">

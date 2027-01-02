@@ -7,6 +7,7 @@ import emailjs from '@emailjs/browser';
   styleUrls: ['./contact-component.css'],
 })
 export class ContactComponent {
+    mapa = false;
 
   // ⬇️ Datos de EmailJS (reemplázalos)
   serviceID = 'service_65cgrae';

@@ -118,10 +118,20 @@
               <!-- SOLO 1 VIDEO -->
               <div *ngIf="proyecto.videos.length === 1">
 
-                <div class="ratio ratio-16x9">
+                <div class="text-center p-2 mb-2">
+          @if (!videos) {
+            <p class="small">Al cargar los vídeos de esta página, YouTube recibirá tu IP y podrá usar cookies para reproducir contenido, medir el uso y personalizar servicios. <a href="/politica-privacidad#cookies" target="_blank" rel="noopener">Más información</a></p>
+            <button type="button" class="btn btn-outline-success" (click)="videos = true">Aceptar y cargar los vídeos de esta página</button>
+          } @else {
+            <button type="button" class="btn btn-outline-secondary mb-2" (click)="videos = false">Retirar permiso y ocultar los vídeos de esta página</button>
+          }
+        </div>
+        @if (videos) {
+          <div class="ratio ratio-16x9">
                   <iframe [src]="getSafeUrl(proyecto.videos[0])" allowfullscreen>
                   </iframe>
                 </div>
+        }
 
               </div>
 
@@ -135,10 +145,20 @@
                     <div *ngFor="let video of proyecto.videos; let i = index" class="carousel-item"
                       [class.active]="i === 0">
 
-                      <div class="ratio ratio-16x9">
+                      <div class="text-center p-2 mb-2">
+          @if (!videos) {
+            <p class="small">Al cargar los vídeos de esta página, YouTube recibirá tu IP y podrá usar cookies para reproducir contenido, medir el uso y personalizar servicios. <a href="/politica-privacidad#cookies" target="_blank" rel="noopener">Más información</a></p>
+            <button type="button" class="btn btn-outline-success" (click)="videos = true">Aceptar y cargar los vídeos de esta página</button>
+          } @else {
+            <button type="button" class="btn btn-outline-secondary mb-2" (click)="videos = false">Retirar permiso y ocultar los vídeos de esta página</button>
+          }
+        </div>
+        @if (videos) {
+          <div class="ratio ratio-16x9">
                         <iframe [src]="getSafeUrl(video)" allowfullscreen>
                         </iframe>
                       </div>
+        }
 
                     </div>
 
@@ -194,11 +214,21 @@
   <section class="text-center my-5 container">
     <h2 class="text-secondary mb-4">Lista de reprodución de nuestro canal</h2>
 
-    <div class="ratio ratio-16x9">
+    <div class="text-center p-2 mb-2">
+          @if (!videos) {
+            <p class="small">Al cargar los vídeos de esta página, YouTube recibirá tu IP y podrá usar cookies para reproducir contenido, medir el uso y personalizar servicios. <a href="/politica-privacidad#cookies" target="_blank" rel="noopener">Más información</a></p>
+            <button type="button" class="btn btn-outline-success" (click)="videos = true">Aceptar y cargar los vídeos de esta página</button>
+          } @else {
+            <button type="button" class="btn btn-outline-secondary mb-2" (click)="videos = false">Retirar permiso y ocultar los vídeos de esta página</button>
+          }
+        </div>
+        @if (videos) {
+          <div class="ratio ratio-16x9">
       <iframe src="https://www.youtube.com/embed/videoseries?list=UULJW3dpkh6TgckSOhCTyQUg"
         title="Videos de Visita Marcilla" allowfullscreen>
       </iframe>
     </div>
+        }
   </section>
 
 

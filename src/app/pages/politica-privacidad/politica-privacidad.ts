@@ -7,5 +7,8 @@ import { Component } from '@angular/core';
   styleUrl: './politica-privacidad.css',
 })
 export class PoliticaPrivacidad {
+  ngAfterViewInit() {
+    if (location.hash === "#cookies") document.getElementById("cookies")?.scrollIntoView();
+  }
 
 }

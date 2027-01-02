@@ -13,6 +13,7 @@ import { PROYECTOS } from '../../../assets/proyectos.db';
     styleUrl: './projects-component.css',
 })
 export class ProjectsComponent implements OnInit {
+    videos = false;
 
     proyectos: Proyecto[] = [];
 
