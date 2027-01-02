@@ -22,9 +22,7 @@ export class SocioComponent {
     constructor(private fb: FormBuilder) {
         this.socioForm = this.fb.group({
             nombre: ['', [Validators.required, Validators.pattern(/\S/)]],
-            apellidos: [''],
             // dni: [''],
-            domicilio: [''],
             email: ['', [Validators.required, Validators.pattern(/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/)]],
             telefono: ['', [Validators.required, Validators.pattern(/^\d{9}$/)]],
             // formaPago: [''],
@@ -37,9 +35,7 @@ export class SocioComponent {
 
             const data = {
                 nombre: this.socioForm.value.nombre,
-                apellidos: this.socioForm.value.apellidos,
                 // dni: this.socioForm.value.dni,
-                domicilio: this.socioForm.value.domicilio,
                 email: this.socioForm.value.email,
                 telefono: this.socioForm.value.telefono,
                 // forma_pago: this.socioForm.value.formaPago
