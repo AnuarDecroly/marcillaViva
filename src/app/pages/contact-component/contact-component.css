@@ -28,3 +28,12 @@ label {
   white-space: normal;
 }
 
+
+.plano { display: block; position: relative; width: 100%; padding: 0; border: 1px solid #ccd9cf; background: #f5f4ea; }
+.plano img { width: 100%; height: auto; display: block; }
+.plano span { position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap; border-radius: .45rem; box-shadow: 0 2px 6px #0003; }
+.lugar { bottom: 56%; background: white; color: #193f32; font-weight: bold; padding: .3rem .6rem; }
+.lugar::after { content: ''; position: absolute; left: 50%; top: 100%; transform: translateX(-50%); border: 8px solid transparent; border-top-color: white; }
+.abrir { bottom: 11%; color: white; background: #07533b; padding: .6rem .9rem; font-size: .9rem; }
+.plano:hover .abrir { background: #083728; }
+.plano small { position: absolute; bottom: 0; right: 0; background: #fffe; padding: 0 .25rem; font-size: .7rem; }

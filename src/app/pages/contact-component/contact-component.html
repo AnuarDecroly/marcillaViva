@@ -21,17 +21,19 @@
       <div class="col-md-6 align-self-start">
 
         <!-- Mapa -->
-        <div class="text-center p-2 mb-2">
-          @if (!mapa) {
-            <p class="small">Al cargar el mapa, Google Maps recibirá tu IP y podrá usar cookies para mostrar el mapa, medir el uso y personalizar servicios. <a href="/politica-privacidad#cookies" target="_blank" rel="noopener">Más información</a></p>
-            <button type="button" class="btn btn-outline-success" (click)="mapa = true">Aceptar y cargar el mapa</button>
-          } @else {
-            <button type="button" class="btn btn-outline-secondary mb-2" (click)="mapa = false">Retirar permiso y ocultar el mapa</button>
-          }
-        </div>
-        @if (mapa) {
+        @if (!mapa) {
+          <button type="button" class="plano shadow-sm rounded overflow-hidden mb-4"
+            aria-label="Explorar Marcilla de Campos en Google Maps" aria-describedby="privacidad-mapa"
+            (click)="mapa = true">
+            <img src="assets/marcilla-ign.jpg" width="1080" height="810" alt="Callejero de Marcilla de Campos">
+            <span class="lugar">Marcilla de Campos</span>
+            <span class="abrir"><i class="bi bi-map me-2" aria-hidden="true"></i>Explorar en Google Maps</span>
+            <small>© IGN · CC BY 4.0</small>
+          </button>
+        } @else {
+          <button type="button" class="btn btn-link text-success mb-2" (click)="mapa = false">Cerrar Google Maps y volver al plano</button>
           <div class="ratio ratio-4x3 shadow-sm rounded overflow-hidden mb-4">
-          <iframe
+          <iframe title="Mapa interactivo de Marcilla de Campos"
             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6998.919143345529!2d-4.401470525461259!3d42.31803909071878!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd462d52db592c4d%3A0xd719d3522fc8ccd1!2s34469%20Marcilla%20de%20Campos%2C%20Palencia!5e1!3m2!1ses!2ses!4v1763483032994!5m2!1ses!2ses"
             style="border:0;" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade">
           </iframe>
@@ -124,5 +126,11 @@
       </div>
 
     </div>
+    <p id="privacidad-mapa" class="small text-muted text-center mt-4 mb-3">
+      Al abrir Google Maps, Google recibirá tu IP y podrá usar cookies.
+      <a href="/politica-privacidad#cookies" target="_blank" rel="noopener">Privacidad</a> ·
+      <a href="https://www.ign.es/wms-inspire/ign-base?SERVICE=WMS&amp;REQUEST=GetCapabilities">Mapa base © IGN</a>
+      (<a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>).
+    </p>
   </div>
 </section>
